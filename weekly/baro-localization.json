@@ -64,7 +64,14 @@
     "/Lotus/Types/Items/ShipDecos/Plushies/PlushyInaros": "Inaros 玩偶",
     "/Lotus/Types/Keys/MummyQuestKeyBlueprint": "沙漠古墓",
     "/Lotus/Upgrades/Skins/Effects/FootstepsMaple": "仙子之径幻纹",
-    "/Lotus/Types/BoosterPacks/BaroTreasureBox": "虚空余货"
+    "/Lotus/Types/BoosterPacks/BaroTreasureBox": "虚空余货",
+    "OctaviaBobbleHead": "Octavia 摇头娃娃",
+    "PlushyMoonMonsterCommon": "“秩序”玩偶",
+    "ModDropChanceBooster3DayStoreItem": "3天mod掉率双倍",
+    "3 Day Mod Drop Chance Booster": "3天mod掉率双倍",
+    "Noggle Statue - Octavia": "Octavia 摇头娃娃",
+    "VOME FLOOF": "“秩序”玩偶",
+    "/Lotus/Types/StoreItems/Boosters/ModDropChanceBooster3DayStoreItem": "3天mod掉率双倍"
   },
   "identitySources": {
     "/Lotus/Upgrades/Skins/Necramech/EvilBaroNecramechSkin": {
@@ -341,6 +348,34 @@
       "languageKey": "/Lotus/Language/BaroTreasureBox/BaroTreasureBoxName",
       "canonical": "Void Surplus",
       "source": "DE Languages.bin"
+    },
+    "OctaviaBobbleHead": {
+      "source": "DE Languages.bin",
+      "languageKey": "/Lotus/Language/ShipDecorations/BobbleheadOctaviaName"
+    },
+    "PlushyMoonMonsterCommon": {
+      "source": "DE Languages.bin",
+      "languageKey": "/Lotus/Language/InfestedMicroplanet/PlushyMoonMonsterCommon"
+    },
+    "ModDropChanceBooster3DayStoreItem": {
+      "source": "owner-provided display wording",
+      "languageKey": "/Lotus/Language/Items/ModDropChanceBoosterThreeDayName"
+    },
+    "3 Day Mod Drop Chance Booster": {
+      "source": "owner-provided display wording",
+      "languageKey": "/Lotus/Language/Items/ModDropChanceBoosterThreeDayName"
+    },
+    "Noggle Statue - Octavia": {
+      "source": "DE Languages.bin",
+      "languageKey": "/Lotus/Language/ShipDecorations/BobbleheadOctaviaName"
+    },
+    "VOME FLOOF": {
+      "source": "DE Languages.bin",
+      "languageKey": "/Lotus/Language/InfestedMicroplanet/PlushyMoonMonsterCommon"
+    },
+    "/Lotus/Types/StoreItems/Boosters/ModDropChanceBooster3DayStoreItem": {
+      "source": "owner-provided display wording",
+      "languageKey": "/Lotus/Language/Items/ModDropChanceBoosterThreeDayName"
     }
   }
 }

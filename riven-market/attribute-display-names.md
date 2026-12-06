@@ -11,13 +11,14 @@
 
 ## ammo_maximum
 显示：备弹
-别称：最大弹药值
+别称：最大弹药值、弹药最大
 参考英文名：Ammo Maximum
 参考gameRef：WeaponAmmoMaxMod
 
 ## base_damage_/_melee_damage
 显示：基伤
 近战显示：基伤
+别称：基伤、基
 参考英文名：Damage
 参考gameRef：WeaponDamageAmountMod
 
@@ -38,6 +39,7 @@
 
 ## channeling_efficiency
 显示：重效
+别称：重击效率、重效
 参考英文名：Heavy Attack Efficiency
 参考gameRef：WeaponMeleeComboEfficiencyMod
 
@@ -109,6 +111,7 @@
 
 ## magazine_capacity
 显示：弹匣
+别称：弹匣容量、弹匣、弹夹、弹容
 参考英文名：Magazine Capacity
 参考gameRef：WeaponClipMaxMod
 
@@ -270,8 +273,7 @@
 
 ## slam_attack_damage
 显示：震地伤害
-别称：震地攻击伤害、地震攻击伤害、震地伤害、震地攻击、震地、震击、slam attack damage、slam damage
-别称：震地攻击伤害、地震攻击伤害、震地伤害、震地攻击、震地、震击、slam attack damage、slam damage
+别称：震地攻击伤害、地震攻击伤害、震地伤害、震地攻击、震地、震击、震、slam attack damage、slam damage
 参考英文名：Slam Attack Damage
 参考gameRef：WeaponMeleeSlamAttackDamageMod
 

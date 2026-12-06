@@ -7,6 +7,9 @@ directAliases: []
 subjectRef: knowledge.acquisition.resource.granum-crown
 parameters: []
 priority: 100
-mergeMode: none
+mergeMode: replace
 ---
-待补：请在此填写“格拉努硬币”已核验的刷取建议。
+火卫一捕获完成任务目标后
+在撤离点附近等待3~5分钟刷出司库
+将其击杀并拾取硬币
+平均5分钟产出一个

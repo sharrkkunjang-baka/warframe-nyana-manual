@@ -10,3 +10,4 @@ priority: 100
 mergeMode: replace
 ---
 1999舞台防御轮次奖励
+资源加成：不吃2

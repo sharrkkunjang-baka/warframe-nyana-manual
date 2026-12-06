@@ -1,0 +1,6 @@
+# 阿耶檀识塑像获取一览
+- 关键词：雕像
+- 别称：雕像获取、雕像图鉴、雕像一览、塑像、阿耶檀识宝物、阿耶檀识雕像、阿耶檀识塑像、Ayatan Sculpture、Ayatan Sculptures、Ayatan Treasures、突击雕像、莲花、莲花雕像、满星莲花、满星莲花雕像、仲裁雕像、ANSNA、Anasa、Ayatan Anasa Sculpture、Ayatan Anasa、Anasa Sculpture、Anasa雕像、Anasa塑像、阿耶檀识 Anasa 塑像、阿耶檀识 Anasa 雕像、Ayr、Ayatan Ayr Sculpture、Ayatan Ayr、Ayr Sculpture、Ayr雕像、Ayr塑像、阿耶檀识 Ayr 塑像、阿耶檀识 Ayr 雕像、Sah、Ayatan Sah Sculpture、Ayatan Sah、Sah Sculpture、Sah雕像、Sah塑像、阿耶檀识 Sah 塑像、阿耶檀识 Sah 雕像、Valana、Ayatan Valana Sculpture、Ayatan Valana、Valana Sculpture、Valana雕像、Valana塑像、阿耶檀识 Valana 塑像、阿耶檀识 Valana 雕像、Piv、Ayatan Piv Sculpture、Ayatan Piv、Piv Sculpture、Piv雕像、Piv塑像、阿耶檀识 Piv 塑像、阿耶檀识 Piv 雕像、Vaya、Ayatan Vaya Sculpture、Ayatan Vaya、Vaya Sculpture、Vaya雕像、Vaya塑像、阿耶檀识 Vaya 塑像、阿耶檀识 Vaya 雕像、Orta、Ayatan Orta Sculpture、Ayatan Orta、Orta Sculpture、Orta雕像、Orta塑像、阿耶檀识 Orta 塑像、阿耶檀识 Orta 雕像、Kitha、Ayatan Kitha Sculpture、Ayatan Kitha、Kitha Sculpture、Kitha雕像、Kitha塑像、阿耶檀识 Kitha 塑像、阿耶檀识 Kitha 雕像、Zambuka、Ayatan Zambuka Sculpture、Ayatan Zambuka、Zambuka Sculpture、Zambuka雕像、Zambuka塑像、阿耶檀识 Zambuka 塑像、阿耶檀识 Zambuka 雕像、Chattraka、Ayatan Chattraka Sculpture、Ayatan Chattraka、Chattraka Sculpture、Chattraka雕像、Chattraka塑像、阿耶檀识 Chattraka 塑像、阿耶檀识 Chattraka 雕像、Hemakara、Ayatan Hemakara Sculpture、Ayatan Hemakara、Hemakara Sculpture、Hemakara雕像、Hemakara塑像、阿耶檀识 Hemakara 塑像、阿耶檀识 Hemakara 雕像
+- 分类：阿耶檀识
+
+{p|resources/ayatan-sculptures-guide-v1.png}
