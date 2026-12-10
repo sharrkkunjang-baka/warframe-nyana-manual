@@ -1,0 +1,2865 @@
+{
+  "schemaVersion": 1,
+  "description": "Warframe Runtime 乘区计算（damage-multiplier）可热重载规则库：吸收自《黑话 伤害计算》及其附属文档（乘区计算/伤害计算/特有乘区/其它伤害相关/暴击/多重）。修改后执行 wf重载 乘区计算 即可生效。",
+  "defaults": {
+    "rivenRollFactor": 1,
+    "rivenShape2Pos": "2+1",
+    "rivenShape3Pos": "3+1",
+    "tauforgedShards": true,
+    "energyAtLeast500": true,
+    "defaultShardBreakpoints": [
+      1,
+      3,
+      5
+    ],
+    "defaultMeleeCombo": 220,
+    "defaultHeavyCombo": 220,
+    "defaultHeadshot": false,
+    "defaultWeakpointMultiplier": 1.5,
+    "defaultHeadshotMultiplier": 3,
+    "overflowMarginalThresholdPct": 12
+  },
+  "arcanes": {
+    "supported": [
+      {
+        "id": "primary_merciless",
+        "canonical": "Primary Merciless",
+        "displayName": "主要·无情",
+        "aliases": [
+          "主要无情",
+          "主手无情",
+          "无情",
+          "primary merciless",
+          "merciless"
+        ],
+        "slot": "primary",
+        "effects": {
+          "baseDamage": 3.6,
+          "reloadSpeed": 0.3
+        },
+        "note": "满层（12层）+360% 基伤、+30% 装填速度"
+      },
+      {
+        "id": "primary_deadhead",
+        "canonical": "Primary Deadhead",
+        "displayName": "主要·死首",
+        "aliases": [
+          "主要死首",
+          "主手死首",
+          "死首",
+          "primary deadhead",
+          "deadhead"
+        ],
+        "slot": "primary",
+        "effects": {
+          "baseDamage": 3.6,
+          "headshotBonus": 0.3
+        },
+        "note": "满层（3层）+360% 基伤、+30% 爆头倍率"
+      },
+      {
+        "id": "primary_dexterity",
+        "canonical": "Primary Dexterity",
+        "displayName": "主要·熟练",
+        "aliases": [
+          "主要娴熟",
+          "主手娴熟",
+          "娴熟",
+          "primary dexterity",
+          "dexterity",
+          "主要·熟练",
+          "主要熟练",
+          "主手熟练",
+          "熟练",
+          "主要·娴熟"
+        ],
+        "slot": "primary",
+        "effects": {
+          "baseDamage": 3.6
+        },
+        "note": "满层（6层）+360% 基伤"
+      },
+      {
+        "id": "primary_frostbite",
+        "canonical": "Primary Frostbite",
+        "displayName": "主要·霜冻",
+        "aliases": [
+          "主要霜冻",
+          "主手霜冻",
+          "霜冻",
+          "主要冻伤",
+          "霜冻赋能",
+          "primary frostbite",
+          "frostbite"
+        ],
+        "slot": "primary",
+        "effects": {
+          "critDamage": 1.2,
+          "multishot": 0.9
+        },
+        "note": "满层（40层）+120% 暴伤、+90% 多重射击"
+      },
+      {
+        "id": "primary_blight",
+        "canonical": "Primary Blight",
+        "displayName": "主要·毒侵",
+        "aliases": [
+          "主要枯竭",
+          "主手枯竭",
+          "枯竭",
+          "主要凋零",
+          "primary blight",
+          "blight",
+          "主要·毒侵",
+          "主要毒侵",
+          "主手毒侵",
+          "毒侵",
+          "主要·枯竭"
+        ],
+        "slot": "primary",
+        "effects": {
+          "critDamage": 1.44,
+          "multishot": 0.72
+        },
+        "note": "满层（40层）+144% 暴伤、+72% 多重射击"
+      },
+      {
+        "id": "primary_crux",
+        "canonical": "Primary Crux",
+        "displayName": "主要·准星",
+        "aliases": [
+          "主要关键",
+          "主要症结",
+          "主手关键",
+          "主要压缩",
+          "主要准星",
+          "primary crux",
+          "crux",
+          "主要·准星",
+          "主手准星",
+          "准星",
+          "主要·关键"
+        ],
+        "slot": "primary",
+        "effects": {
+          "statusChance": 3,
+          "ammoEfficiencyOther": 0.6
+        },
+        "note": "满层（10层）+300% 触发几率、+60% 弹药效率（非充沛军需乘区）"
+      },
+      {
+        "id": "secondary_merciless",
+        "canonical": "Secondary Merciless",
+        "displayName": "次要·无情",
+        "aliases": [
+          "次要无情",
+          "副手无情",
+          "secondary merciless"
+        ],
+        "slot": "secondary",
+        "effects": {
+          "baseDamage": 3.6,
+          "reloadSpeed": 0.3
+        },
+        "note": "满层（12层）+360% 基伤、+30% 装填速度"
+      },
+      {
+        "id": "secondary_deadhead",
+        "canonical": "Secondary Deadhead",
+        "displayName": "次要·死首",
+        "aliases": [
+          "次要死首",
+          "副手死首",
+          "secondary deadhead"
+        ],
+        "slot": "secondary",
+        "effects": {
+          "baseDamage": 3.6,
+          "headshotBonus": 0.3
+        },
+        "note": "满层（3层）+360% 基伤、+30% 爆头倍率"
+      },
+      {
+        "id": "secondary_dexterity",
+        "canonical": "Secondary Dexterity",
+        "displayName": "次要·熟练",
+        "aliases": [
+          "次要娴熟",
+          "副手娴熟",
+          "secondary dexterity",
+          "次要·熟练",
+          "次要熟练",
+          "副手熟练",
+          "次要·娴熟"
+        ],
+        "slot": "secondary",
+        "effects": {
+          "baseDamage": 3.6
+        },
+        "note": "满层（6层）+360% 基伤"
+      },
+      {
+        "id": "cascadia_flare",
+        "canonical": "Cascadia Flare",
+        "displayName": "瀑流·耀炎",
+        "aliases": [
+          "瀑布耀斑",
+          "次要耀斑",
+          "耀斑",
+          "cascadia flare",
+          "flare",
+          "瀑流·耀炎",
+          "瀑流耀炎",
+          "耀炎",
+          "次要耀炎",
+          "瀑布·耀斑"
+        ],
+        "slot": "secondary",
+        "effects": {
+          "baseDamage": 4.8
+        },
+        "note": "满层（40层）+480% 基伤（火触发叠层）"
+      },
+      {
+        "id": "secondary_enervate",
+        "canonical": "Secondary Enervate",
+        "displayName": "次要·失活",
+        "aliases": [
+          "次要失活",
+          "副手失活",
+          "失活",
+          "secondary enervate",
+          "enervate"
+        ],
+        "slot": "secondary",
+        "effects": {
+          "flatCritChance": 1.5
+        },
+        "note": "高频命中时等效高额加算暴率（按实战均值约 +150% 加算暴率估算，低频武器收益显著下降）"
+      },
+      {
+        "id": "secondary_outburst",
+        "canonical": "Secondary Outburst",
+        "displayName": "次要·爆发",
+        "aliases": [
+          "次要爆发",
+          "副手爆发",
+          "爆发",
+          "secondary outburst",
+          "outburst"
+        ],
+        "slot": "secondary",
+        "effects": {
+          "critChance": 2.4,
+          "critDamage": 2.4
+        },
+        "note": "12× 近战连击切枪满吃 +240% 暴率、+240% 暴伤"
+      },
+      {
+        "id": "secondary_fortifier",
+        "canonical": "Secondary Fortifier",
+        "displayName": "次要·筑垒",
+        "aliases": [
+          "次要强固",
+          "副手强固",
+          "强固",
+          "secondary fortifier",
+          "fortifier",
+          "次要·筑垒",
+          "次要筑垒",
+          "副手筑垒",
+          "筑垒",
+          "次要·强固"
+        ],
+        "slot": "secondary",
+        "effects": {
+          "overguardMultiplier": 8
+        },
+        "note": "仅对超宏防护 8× 增伤，对普通血量/护甲无直接伤害倍率加成"
+      },
+      {
+        "id": "arcane_pistoleer",
+        "canonical": "Arcane Pistoleer",
+        "displayName": "赋能·枪手",
+        "aliases": [
+          "赋能枪手",
+          "枪手",
+          "手枪手",
+          "arcane pistoleer",
+          "pistoleer"
+        ],
+        "slot": "warframe",
+        "effects": {
+          "ammoEfficiencyOther": 1.02
+        },
+        "note": "战甲赋能：副手爆头击杀触发 +102% 副手弹药效率（≥100% 等效免耗弹/免换弹，持续 DPS 直接拉齐爆发 DPS，射速获得全额收益）"
+      },
+      {
+        "id": "melee_exposure",
+        "canonical": "Melee Exposure",
+        "displayName": "近战·暴露",
+        "aliases": [
+          "近战暴露",
+          "暴露",
+          "melee exposure",
+          "exposure"
+        ],
+        "slot": "melee",
+        "effects": {
+          "elementalDamage": 2.4,
+          "elementType": "corrosive",
+          "nonCombiningElement": true
+        },
+        "note": "满层 +240% 独立腐蚀伤害（不与既有元素复合）"
+      },
+      {
+        "id": "melee_animosity",
+        "canonical": "Melee Animosity",
+        "displayName": "近战·憎恶",
+        "aliases": [
+          "近战仇恨",
+          "仇恨",
+          "melee animosity",
+          "animosity",
+          "近战·憎恶",
+          "近战憎恶",
+          "憎恶",
+          "近战·仇恨"
+        ],
+        "slot": "melee",
+        "effects": {
+          "heavyOnlyCritChance": 4.2
+        },
+        "note": "满层（10层）下一次重击 +420% 暴率"
+      },
+      {
+        "id": "melee_retaliation",
+        "canonical": "Melee Retaliation",
+        "displayName": "近战·报复",
+        "aliases": [
+          "近战报复",
+          "报复",
+          "melee retaliation",
+          "retaliation"
+        ],
+        "slot": "melee",
+        "effects": {
+          "baseDamage": 4.2
+        },
+        "note": "按满盾上限估算 +420% 近战基伤"
+      },
+      {
+        "id": "melee_afflictions",
+        "canonical": "Melee Afflictions",
+        "displayName": "近战·苦痛",
+        "aliases": [
+          "近战苦痛",
+          "苦痛",
+          "melee afflictions",
+          "afflictions"
+        ],
+        "slot": "melee",
+        "effects": {
+          "dotStackBonus": 6
+        },
+        "note": "击倒/击飞/浮空目标时额外叠加 6 层已有异常状态（震地/战刃强切流显著放大 DoT）"
+      },
+      {
+        "id": "melee_influence",
+        "canonical": "Melee Influence",
+        "displayName": "近战·侵染",
+        "aliases": [
+          "近战侵染",
+          "侵染",
+          "melee influence",
+          "influence"
+        ],
+        "slot": "melee",
+        "effects": {
+          "factionTripleDip": true
+        },
+        "note": "传播元素异常，传播出去的异常再吃一次歧视乘区（三次方歧视）"
+      },
+      {
+        "id": "arcane_avenger",
+        "canonical": "Arcane Avenger",
+        "displayName": "赋能·复仇者",
+        "aliases": [
+          "复仇者",
+          "赋能复仇者",
+          "arcane avenger",
+          "avenger"
+        ],
+        "slot": "warframe",
+        "effects": {
+          "flatCritChance": 0.45
+        },
+        "note": "+45% 加算暴击几率（与基础暴率无关）"
+      },
+      {
+        "id": "arcane_hot_shot",
+        "canonical": "Arcane Hot Shot",
+        "displayName": "赋能·热火",
+        "aliases": [
+          "赋能热火",
+          "热火",
+          "arcane hot shot",
+          "hot shot"
+        ],
+        "slot": "warframe",
+        "effects": {
+          "critChance": 3
+        },
+        "note": "满层（50层）+300% 武器暴击几率（乘区加算）"
+      },
+      {
+        "id": "arcane_fury",
+        "canonical": "Arcane Fury",
+        "displayName": "赋能·狂怒",
+        "aliases": [
+          "赋能狂怒",
+          "狂怒",
+          "arcane fury",
+          "fury"
+        ],
+        "slot": "warframe",
+        "effects": {
+          "meleeBaseDamage": 1.8
+        },
+        "note": "+180% 近战基伤"
+      },
+      {
+        "id": "arcane_rage",
+        "canonical": "Arcane Rage",
+        "displayName": "赋能·愤怒",
+        "aliases": [
+          "赋能愤怒",
+          "愤怒",
+          "arcane rage",
+          "rage"
+        ],
+        "slot": "warframe",
+        "effects": {
+          "primaryBaseDamage": 1.8
+        },
+        "note": "爆头触发 +180% 主手基伤"
+      },
+      {
+        "id": "arcane_precision",
+        "canonical": "Arcane Precision",
+        "displayName": "赋能·精确",
+        "aliases": [
+          "赋能精准",
+          "精准",
+          "arcane precision",
+          "precision",
+          "赋能·精确",
+          "赋能精确",
+          "精确",
+          "赋能·精准"
+        ],
+        "slot": "warframe",
+        "effects": {
+          "secondaryBaseDamage": 3
+        },
+        "note": "爆头触发 +300% 副手基伤"
+      },
+      {
+        "id": "arcane_acceleration",
+        "canonical": "Arcane Acceleration",
+        "displayName": "赋能·加速",
+        "aliases": [
+          "赋能加速",
+          "加速赋能",
+          "arcane acceleration",
+          "acceleration"
+        ],
+        "slot": "warframe",
+        "effects": {
+          "primaryFireRate": 0.9
+        },
+        "note": "+90% 主手射速"
+      },
+      {
+        "id": "arcane_velocity",
+        "canonical": "Arcane Velocity",
+        "displayName": "赋能·迅速",
+        "aliases": [
+          "赋能迅敏",
+          "迅敏",
+          "arcane velocity",
+          "velocity",
+          "赋能·迅速",
+          "赋能迅速",
+          "迅速",
+          "赋能·迅敏"
+        ],
+        "slot": "warframe",
+        "effects": {
+          "secondaryFireRate": 1.2
+        },
+        "note": "+120% 副手射速"
+      },
+      {
+        "id": "arcane_strike",
+        "canonical": "Arcane Strike",
+        "displayName": "赋能·速攻",
+        "aliases": [
+          "赋能打击",
+          "打击赋能",
+          "arcane strike",
+          "strike",
+          "赋能·速攻",
+          "赋能速攻",
+          "速攻",
+          "赋能·打击"
+        ],
+        "slot": "warframe",
+        "effects": {
+          "meleeFireRate": 0.6
+        },
+        "note": "+60% 近战攻速"
+      }
+    ],
+    "unsupported": [
+      {
+        "id": "secondary_encumber",
+        "canonical": "Secondary Encumber",
+        "displayName": "次要·妨害",
+        "aliases": [
+          "次要妨害",
+          "副手妨害",
+          "妨害",
+          "secondary encumber",
+          "encumber"
+        ],
+        "reason": "次要·妨害每次触发异常会随机附加额外异常种类，收益高度依赖触发频率、随机种类数与镀层 准确射手/异况超量联动，目前暂不支持量化乘区计算。"
+      },
+      {
+        "id": "melee_vortex",
+        "canonical": "Melee Vortex",
+        "displayName": "近战·漩涡",
+        "aliases": [
+          "近战漩涡",
+          "漩涡",
+          "melee vortex",
+          "vortex"
+        ],
+        "reason": "近战·漩涡是聚怪功能型赋能，无固定单目标伤害乘区，目前暂不支持量化乘区计算。"
+      },
+      {
+        "id": "melee_duplicate",
+        "canonical": "Melee Duplicate",
+        "displayName": "近战·刃影",
+        "aliases": [
+          "近战复制",
+          "复制赋能",
+          "melee duplicate",
+          "duplicate",
+          "近战·刃影",
+          "近战刃影",
+          "刃影",
+          "近战·复制"
+        ],
+        "reason": "近战·刃影仅在普通黄暴（1级暴击）时有概率触发二次打击，收益随暴击等级分布呈非线性突变，目前暂不支持精确量化乘区计算。"
+      },
+      {
+        "id": "melee_doughty",
+        "canonical": "Melee Doughty",
+        "displayName": "近战·无畏",
+        "aliases": [
+          "近战勇猛",
+          "勇猛",
+          "melee doughty",
+          "doughty",
+          "近战·无畏",
+          "近战无畏",
+          "无畏",
+          "近战·勇猛"
+        ],
+        "reason": "近战·无畏按穿刺触发概率动态换算加算暴伤，强依赖完整元素/物理占比与触发率，目前暂不支持量化乘区计算。"
+      },
+      {
+        "id": "cascadia_overcharge",
+        "canonical": "Cascadia Overcharge",
+        "displayName": "瀑流·溢能",
+        "aliases": [
+          "瀑布超载",
+          "超载",
+          "cascadia overcharge",
+          "瀑流·溢能",
+          "瀑流溢能",
+          "溢能",
+          "瀑布·超载"
+        ],
+        "reason": "瀑流·溢能依赖是否持续保持过载护盾，暂未接入实战护盾覆盖率建模（若假定常驻过载护盾可按 +300% 暴率手动折算）。"
+      }
+    ]
+  },
+  "sets": [
+    {
+      "id": "nira_set",
+      "canonical": "Nira's Set",
+      "displayName": "混沌蛇主套装",
+      "aliases": [
+        "混沌蛇主",
+        "混沌蛇",
+        "蛇套",
+        "震地套",
+        "震地套装",
+        "nira",
+        "nira set"
+      ],
+      "misnamedAliases": [
+        "诡文枭主",
+        "猫头鹰",
+        "猫头鹰套",
+        "诡文套",
+        "boreal"
+      ],
+      "misnamedCorrection": "注：震地伤害套装实际是「混沌蛇主（Nira）」套（1/2/3件分别为 +100%/+200%/+300% 震地伤害），诡文枭主（猫头鹰）是滞空减伤套；本次已按混沌蛇主震地套装计算。",
+      "effectType": "slamDamage",
+      "perPiece": 1,
+      "maxPieces": 3,
+      "defaultPieces": 2
+    },
+    {
+      "id": "gladiator_set",
+      "canonical": "Gladiator Set",
+      "displayName": "角斗士套装",
+      "aliases": [
+        "角斗士",
+        "角斗士套",
+        "角斗士套装",
+        "gladiator"
+      ],
+      "effectType": "comboCritChancePerPiece",
+      "perPiecePerComboTier": 0.1,
+      "maxPieces": 6,
+      "defaultPieces": 1
+    },
+    {
+      "id": "vigilante_set",
+      "canonical": "Vigilante Set",
+      "displayName": "私法套装",
+      "aliases": [
+        "私法",
+        "私法套",
+        "私法套装",
+        "vigilante"
+      ],
+      "effectType": "critUpgradeChancePerPiece",
+      "perPiece": 0.05,
+      "maxPieces": 6,
+      "defaultPieces": 2
+    },
+    {
+      "id": "sacrificial_set",
+      "canonical": "Sacrificial Set",
+      "displayName": "牺牲两件套",
+      "aliases": [
+        "牺牲套",
+        "牺牲两件套",
+        "sacrificial set"
+      ],
+      "effectType": "sacrificialPairBonus",
+      "note": "牺牲压迫点 +137.5% 基伤，牺牲斩铁 +275% 暴率（重击×2=+550%）",
+      "maxPieces": 2,
+      "defaultPieces": 2
+    }
+  ],
+  "archonShards": {
+    "violet": {
+      "displayName": "紫晶源力石（紫石头）",
+      "aliases": [
+        "紫石头",
+        "紫石",
+        "紫t",
+        "紫晶",
+        "爆伤石头",
+        "暴伤石头",
+        "紫"
+      ],
+      "slotEffects": {
+        "melee": {
+          "stat": "critDamage",
+          "normalBase": 0.25,
+          "tauforgedBase": 0.375,
+          "energy500Double": true,
+          "normalValue": 0.5,
+          "tauforgedValue": 0.75,
+          "note": "近战暴伤乘区（陶融且能量上限≥500：+75%/颗；普通翻倍：+50%/颗）"
+        },
+        "primary": {
+          "stat": "electricDamage",
+          "normalValue": 0.3,
+          "tauforgedValue": 0.45,
+          "note": "主手电击伤害（基础 +30%/+45%，每多一颗同类石再加 +10%/+15%）"
+        }
+      }
+    },
+    "topaz": {
+      "displayName": "橙黄源力石（橙石头）",
+      "aliases": [
+        "橙石头",
+        "橙石",
+        "橙t",
+        "橙黄",
+        "副手暴击石头",
+        "暴击石头",
+        "爆率石头",
+        "暴率石头",
+        "橙"
+      ],
+      "slotEffects": {
+        "secondary": {
+          "stat": "critChance",
+          "normalValue": 0.5,
+          "tauforgedValue": 0.75,
+          "note": "副手击杀带火异常敌人叠满暴率乘区（陶融：+75%/颗；普通：+50%/颗）"
+        }
+      }
+    },
+    "crimson": {
+      "displayName": "绯红源力石（红石头）",
+      "aliases": [
+        "红石头",
+        "红石",
+        "红t",
+        "绯红",
+        "红"
+      ],
+      "slotEffects": {
+        "melee": {
+          "stat": "critDamage",
+          "normalValue": 0.25,
+          "tauforgedValue": 0.375,
+          "note": "近战暴伤 +25%/+37.5%"
+        },
+        "primary": {
+          "stat": "statusChance",
+          "normalValue": 0.25,
+          "tauforgedValue": 0.375,
+          "note": "主手触发几率 +25%/+37.5%"
+        },
+        "secondary": {
+          "stat": "critChance",
+          "normalValue": 0.25,
+          "tauforgedValue": 0.375,
+          "note": "副手暴率 +25%/+37.5%"
+        }
+      }
+    },
+    "emerald": {
+      "displayName": "翠绿源力石（绿石头）",
+      "aliases": [
+        "绿石头",
+        "绿石",
+        "绿t",
+        "翠绿",
+        "绿"
+      ],
+      "slotEffects": {
+        "any": {
+          "stat": "toxinStatusDamage",
+          "normalValue": 0.3,
+          "tauforgedValue": 0.45,
+          "note": "毒素异常状态伤害（归入元素师/异况伤害乘区，陶融 +45%/颗，普通 +30%/颗）"
+        }
+      }
+    }
+  },
+  "warframeBuffs": [
+    {
+      "id": "vex_armor",
+      "frame": "Chroma",
+      "abilitySlot": 3,
+      "displayName": "怨怒护甲",
+      "aliases": [
+        "怨念护甲",
+        "怨甲",
+        "龙甲3",
+        "chroma3",
+        "vex armor",
+        "怨怒护甲"
+      ],
+      "bucket": "baseDamage",
+      "scalesWithStrength": true,
+      "baseAt100Strength": 2.75,
+      "defaultValue": 2.75,
+      "note": "怨怒护甲（Chroma 3）：归入基伤 Mod 同级乘区（275%×强度），会大幅稀释基伤卡与紫卡基伤。"
+    },
+    {
+      "id": "venom_dose",
+      "frame": "Saryn",
+      "abilitySlot": 1,
+      "displayName": "猛毒附加",
+      "aliases": [
+        "猛毒附加",
+        "毒妈1强化",
+        "毒1强化",
+        "毒孢子强化",
+        "venom dose"
+      ],
+      "bucket": "elementalDamage",
+      "element": "corrosive",
+      "doesNotCombine": true,
+      "scalesWithStrength": true,
+      "baseAt100Strength": 1,
+      "defaultValue": 1.5,
+      "note": "猛毒附加（Saryn 1强化）：附加 100%×强度 腐蚀伤害，归入元素 Mod 同级乘区（U38 起独立平行、不与武器 Mod 合并），会显著稀释元素词条，且不直接增幅火/毒/电 DoT 对应元素乘区，但会被剧毒鞭笞二段吃入。"
+    },
+    {
+      "id": "shock_trooper",
+      "frame": "Volt",
+      "abilitySlot": 1,
+      "displayName": "电击奇兵",
+      "aliases": [
+        "电击奇兵",
+        "电1强化",
+        "奇兵",
+        "shock trooper"
+      ],
+      "bucket": "elementalDamage",
+      "element": "electric",
+      "doesNotCombine": true,
+      "scalesWithStrength": true,
+      "baseAt100Strength": 1,
+      "defaultValue": 2,
+      "note": "电击奇兵（Volt 1强化）：附加 100%×强度 电击伤害，归入元素 Mod 同级乘区（U38 起不与武器 Mod 合并），且同时增幅电击 DoT 的对应元素乘区。"
+    },
+    {
+      "id": "fireball_frenzy",
+      "frame": "Ember",
+      "abilitySlot": 1,
+      "displayName": "狂热火球",
+      "aliases": [
+        "火焰轰击",
+        "火鸡1强化",
+        "火1强化",
+        "fireball frenzy",
+        "狂热火球"
+      ],
+      "bucket": "elementalDamage",
+      "element": "heat",
+      "doesNotCombine": true,
+      "scalesWithStrength": true,
+      "baseAt100Strength": 1,
+      "defaultValue": 1.5,
+      "note": "狂热火球（Ember 1强化）：附加 100%×强度 火焰伤害，归入元素 Mod 同级乘区（U38 起不合并），且同时增幅火焰 DoT 对应元素乘区。"
+    },
+    {
+      "id": "freeze_force",
+      "frame": "Frost",
+      "abilitySlot": 1,
+      "displayName": "寒冰之力",
+      "aliases": [
+        "寒冰之力",
+        "冰男1强化",
+        "冰1强化",
+        "freeze force"
+      ],
+      "bucket": "elementalDamage",
+      "element": "cold",
+      "doesNotCombine": true,
+      "scalesWithStrength": true,
+      "baseAt100Strength": 1,
+      "defaultValue": 1.5,
+      "note": "寒冰之力（Frost 1强化）：附加 100%×强度 冰冻伤害，归入元素 Mod 同级乘区（U38 起不合并），稀释武器元素词条。"
+    },
+    {
+      "id": "smite_infusion",
+      "frame": "Oberon",
+      "abilitySlot": 1,
+      "displayName": "惩击洗礼",
+      "aliases": [
+        "惩击洗礼",
+        "奶爸1强化",
+        "smite infusion"
+      ],
+      "bucket": "elementalDamage",
+      "element": "radiation",
+      "doesNotCombine": true,
+      "scalesWithStrength": true,
+      "baseAt100Strength": 1,
+      "defaultValue": 1.5,
+      "note": "惩击洗礼（Oberon 1强化）：附加 100%×强度 辐射伤害，归入元素 Mod 同级乘区（U38 起不合并）。"
+    },
+    {
+      "id": "thermal_transfer",
+      "frame": "Gauss",
+      "abilitySlot": 3,
+      "displayName": "热能传递",
+      "aliases": [
+        "热能抽离",
+        "高斯3强化",
+        "thermal transfer",
+        "热能传递"
+      ],
+      "bucket": "elementalDamage",
+      "element": "heat",
+      "doesNotCombine": true,
+      "scalesWithStrength": true,
+      "baseAt100Strength": 0.75,
+      "defaultValue": 1.125,
+      "note": "热能传递（Gauss 3强化）：附加 75%×强度 冰/火/爆炸元素伤害，归入元素 Mod 同级乘区（U38 起不合并）。"
+    },
+    {
+      "id": "nourish",
+      "frame": "Grendel",
+      "abilitySlot": 2,
+      "displayName": "消化滋养",
+      "aliases": [
+        "消化滋养",
+        "滋养",
+        "肥宅2",
+        "胖子2",
+        "nourish"
+      ],
+      "bucket": "elementalDamage",
+      "element": "viral",
+      "doesNotCombine": true,
+      "scalesWithStrength": true,
+      "baseAt100Strength": 0.75,
+      "subsumedAt100Strength": 0.45,
+      "defaultValue": 1.125,
+      "note": "消化滋养（Grendel 2）：附加 75%×强度（移植 45%×强度）病毒伤害，归入元素 Mod 同级乘区并提供病毒易伤触发权重。"
+    },
+    {
+      "id": "rippers_wail",
+      "frame": "Temple",
+      "abilitySlot": 3,
+      "displayName": "撕裂者之嚎",
+      "aliases": [
+        "撕裂悲鸣",
+        "吉他哥3",
+        "吉他3",
+        "temple3",
+        "rippers wail",
+        "撕裂者之嚎"
+      ],
+      "bucket": "elementalDamage",
+      "element": "heat",
+      "doesNotCombine": true,
+      "scalesWithStrength": true,
+      "baseAt100Strength": 3,
+      "defaultValue": 3,
+      "note": "撕裂者之嚎（Temple 3）：为武器提供高额火焰元素伤害（最高 +750%），归入元素乘区并同步增幅火焰 DoT，大幅稀释武器元素词条。"
+    },
+    {
+      "id": "valence_formation",
+      "frame": "Lavos",
+      "abilitySlot": 0,
+      "displayName": "效价炼成",
+      "aliases": [
+        "效价炼成",
+        "lavos被动强化",
+        "lavos被动",
+        "炼金被动",
+        "效价",
+        "valence formation"
+      ],
+      "bucket": "valenceFormation",
+      "element": "heat",
+      "doesNotCombine": true,
+      "scalesWithStrength": false,
+      "forcedProc": true,
+      "defaultValue": 2,
+      "note": "效价炼成（Lavos 被动强化）：固定 +200% 指定元素伤害（不受技能强度影响、不与武器 Mod 元素合并），归入元素 Mod 同级乘区并使每次命中独立 100% 必触 1 层该元素异常（与武器自身触发率独立加算）；注：强制打出的火/毒/电 DoT 依然全额吃武器上已被复合掉的对应单元素 Mod（如配病毒时的毒卡）。"
+    },
+    {
+      "id": "hall_of_mirrors",
+      "frame": "Mirage",
+      "abilitySlot": 1,
+      "displayName": "镜厅",
+      "aliases": [
+        "镜厅",
+        "mirage1技能",
+        "mirage1",
+        "小丑1技能",
+        "小丑1",
+        "丑1技能",
+        "丑1",
+        "hall of mirrors"
+      ],
+      "augmentAliases": [
+        "恶怨厅",
+        "恶毒幻象",
+        "hall of malevolence"
+      ],
+      "bucket": "mirageClones",
+      "scalesWithStrength": true,
+      "baseAt100Strength": 0.8,
+      "defaultValue": 1.6,
+      "augmentMult": 1.5,
+      "note": "镜厅（Mirage 1）：枪械前排 2 分身各造成 40%×强度 伤害、近战 4 分身各造成 20%×强度 伤害（合计 +80%×强度；带满层恶怨厅分身伤再×1.5 → +120%×强度），属独立全局乘算、不稀释武器基伤/元素/双暴，且与黯然失色互相乘算（枪械分身存在弹道散布，AOE/射线/近战覆盖率最高）。"
+    },
+    {
+      "id": "toxic_lash",
+      "frame": "Saryn",
+      "abilitySlot": 3,
+      "displayName": "剧毒鞭笞",
+      "aliases": [
+        "剧毒鞭笞",
+        "毒鞭",
+        "毒妈3",
+        "saryn3",
+        "toxic lash"
+      ],
+      "bucket": "secondHitToxin",
+      "scalesWithStrength": true,
+      "baseAt100Strength": 0.3,
+      "meleeMultiplier": 2,
+      "defaultValue": 0.45,
+      "note": "剧毒鞭笞（Saryn 3）：每次命中额外造成一次独立毒素二段伤害（枪械 30%×强度，近战翻倍 60%×强度）并必触毒异常，二段以完整直伤面板（含猛毒附加）为基数，吃双歧视、其毒 DoT 吃三歧视；且即便武器上的毒素 Mod 已被复合为病毒/腐蚀/毒气，二段毒 DoT 仍全额吃 (1+毒素Mod)（等于毒素 Mod 吃两次加成）。"
+    },
+    {
+      "id": "xatas_whisper",
+      "frame": "Xaku",
+      "abilitySlot": 1,
+      "displayName": "真理密语",
+      "aliases": [
+        "真理密语",
+        "虚空抚慰",
+        "萨塔的低语",
+        "xaku1",
+        "xaku1技能",
+        "真理",
+        "xatas whisper",
+        "xata"
+      ],
+      "bucket": "secondHitVoid",
+      "scalesWithStrength": true,
+      "baseAt100Strength": 0.26,
+      "defaultValue": 0.52,
+      "note": "真理密语（Xaku 1）：独立二段虚空伤害（26%×强度），不稀释武器元素乘区，吃二次歧视；近战处于偷袭/隐身状态时，主段吃 8×（+700%）偷袭倍率，二段虚空伤害会再吃一次 8× 偷袭倍率（偷袭部分合计 64×）。"
+    },
+    {
+      "id": "shroud_of_dynar",
+      "frame": "Voruna",
+      "abilitySlot": 1,
+      "displayName": "戴拿之幕",
+      "aliases": [
+        "戴拿之幕",
+        "voruna1技能",
+        "voruna1",
+        "狼妈1技能",
+        "狼妈1",
+        "狼妹1技能",
+        "狼妹1",
+        "狼1",
+        "shroud of dynar",
+        "dynar"
+      ],
+      "bucket": "shroudOfDynar",
+      "slot": "melee",
+      "scalesWithStrength": true,
+      "baseAt100Strength": 2,
+      "defaultValue": 2,
+      "minCritChance": 1,
+      "minStatusChance": 1,
+      "forcedSlash": true,
+      "note": "戴拿之幕（Voruna 1）：隐身破隐后的近战增益——暴击几率与触发几率均保底抬至 100%（低于 100% 直接补至 100%，已 ≥100% 保持原值；并与暴怒突进等加算暴率叠算），提供 +2.0× × 强度 的最终加算暴击伤害倍率（直接加在最终暴伤上，稀释武器暴伤 Mod），且近战直击必定触发 1 层切割异常（不含震地/投掷范围伤害）；隐身破隐首击同时享近战 8× 偷袭倍率（若配真理密语则二段虚空伤害再吃一次 8×）。"
+    },
+    {
+      "id": "resupply",
+      "frame": "Cyte-09",
+      "abilitySlot": 2,
+      "displayName": "补给",
+      "aliases": [
+        "弹药包",
+        "cyte09补给",
+        "老九2",
+        "牢九2",
+        "09二技能",
+        "补给弹药",
+        "resupply"
+      ],
+      "bucket": "secondHitElem",
+      "scalesWithStrength": true,
+      "baseAt100Strength": 0.25,
+      "sniperMultiplier": 2,
+      "forcedProc": true,
+      "defaultValue": 0.375,
+      "note": "补给（Cyte-09 2）：赋予弹匣独立元素二段伤害（25%×强度，狙击枪翻倍 50%×强度）+ 必触指定元素异常（换弹清除）。"
+    },
+    {
+      "id": "silken_stride",
+      "frame": "Oraxia",
+      "abilitySlot": 4,
+      "displayName": "蛛丝步法",
+      "aliases": [
+        "丝绸跃步",
+        "蜘蛛4",
+        "oraxia4",
+        "silken stride",
+        "蛛丝步法"
+      ],
+      "bucket": "secondHitToxin",
+      "slot": "gun",
+      "scalesWithStrength": true,
+      "baseAt100Strength": 0.4,
+      "defaultValue": 0.6,
+      "note": "蛛丝步法（Oraxia 4）：主/副手每次命中附加独立二段毒伤（40%×强度，挂墙翻倍 80%×强度）+ 必触毒异常；二段毒 DoT 同样全额吃武器上已被复合掉的毒素 Mod。"
+    },
+    {
+      "id": "roar",
+      "frame": "Rhino",
+      "abilitySlot": 3,
+      "displayName": "战吼",
+      "aliases": [
+        "战吼",
+        "犀牛吼",
+        "牛吼",
+        "牛3",
+        "roar"
+      ],
+      "bucket": "factionDamage",
+      "scalesWithStrength": true,
+      "baseAt100Strength": 0.5,
+      "subsumedAt100Strength": 0.3,
+      "defaultValue": 0.6,
+      "note": "战吼（Rhino 3）：归入歧视（骑士）乘区（50%×强度，移植 30%×强度），DoT 吃平方、剧毒鞭笞/近战侵染吃三次方，会稀释武器歧视卡。"
+    },
+    {
+      "id": "eclipse",
+      "frame": "Mirage",
+      "abilitySlot": 3,
+      "displayName": "黯然失色",
+      "aliases": [
+        "黯然失色",
+        "失色",
+        "黑鸦",
+        "小丑3",
+        "mirage3",
+        "eclipse"
+      ],
+      "bucket": "independent",
+      "scalesWithStrength": true,
+      "baseAt100Strength": 2,
+      "subsumedAt100Strength": 0.3,
+      "defaultValue": 1,
+      "note": "黯然失色（Mirage 3）：独立最终增伤乘区（本体 200%×强度，移植 30%×强度），与镜厅、基伤、元素、歧视全部独立乘算。"
+    },
+    {
+      "id": "wrathful_advance",
+      "frame": "Kullervo",
+      "abilitySlot": 1,
+      "displayName": "暴怒突进",
+      "aliases": [
+        "暴怒突进",
+        "刀哥1",
+        "刀哥1技能",
+        "库勒沃1",
+        "库勒沃",
+        "kullervo1",
+        "kullervo",
+        "wrathful advance"
+      ],
+      "bucket": "flatCritChance",
+      "slot": "melee",
+      "scalesWithStrength": true,
+      "baseAt100Strength": 2,
+      "subsumedAt100Strength": 1,
+      "defaultValue": 2,
+      "note": "暴怒突进（Kullervo 1）：提供近战加算暴率（本体 200%×强度，移植 100%×强度），大幅稀释近战暴率词条，暴伤/震地/基伤收益显著抬升。"
+    },
+    {
+      "id": "covenant",
+      "frame": "Harrow",
+      "abilitySlot": 4,
+      "displayName": "庇佑圣约",
+      "aliases": [
+        "庇佑圣约",
+        "主教4",
+        "harrow4",
+        "covenant"
+      ],
+      "bucket": "flatCritChance",
+      "scalesWithStrength": false,
+      "defaultValue": 0.5,
+      "note": "庇佑圣约（Harrow 4）：提供 +50% 加算暴率（爆头 +200%），稀释暴率词条、拉高暴伤权重。"
+    },
+    {
+      "id": "electric_shield",
+      "frame": "Volt",
+      "abilitySlot": 3,
+      "displayName": "电力屏障",
+      "aliases": [
+        "电盾",
+        "电能护盾",
+        "volt3",
+        "electric shield",
+        "电力屏障"
+      ],
+      "bucket": "electricShield",
+      "slot": "gun",
+      "scalesWithStrength": false,
+      "defaultValue": 0.5,
+      "note": "电力屏障（Volt 3，俗称电盾）：穿盾射击提供 +50% 电击元素（最多叠 6 盾 +300% 电）且最终暴击伤害直接乘算 ×2。"
+    },
+    {
+      "id": "sonar",
+      "frame": "Banshee",
+      "abilitySlot": 2,
+      "displayName": "声纳",
+      "aliases": [
+        "声纳",
+        "音妈2",
+        "banshee2",
+        "sonar"
+      ],
+      "bucket": "sonarWeakpoint",
+      "scalesWithStrength": true,
+      "baseAt100Strength": 5,
+      "defaultValue": 5,
+      "note": "声纳（Banshee 2）：弱点倍率独立乘算（5× × 强度），不增幅爆头基础倍率。"
+    },
+    {
+      "id": "energized_munitions",
+      "frame": "Helminth",
+      "abilitySlot": 0,
+      "displayName": "充沛军需",
+      "aliases": [
+        "充沛军需",
+        "军需",
+        "energized munitions"
+      ],
+      "bucket": "ammoEfficiencyBucketA",
+      "slot": "gun",
+      "scalesWithStrength": false,
+      "defaultValue": 0.75,
+      "note": "充沛军需（Helminth）：独立 A 乘区 +75% 弹药效率（等效弹匣 ×4），与主要·准星/紫卡弹药效率（B 乘区）独立乘算，大幅压低换弹占比并显著抬升射速持续 DPS 收益。"
+    }
+  ],
+  "modCatalog": [
+    {
+      "canonical": "Serration",
+      "displayName": "膛线",
+      "aliases": [
+        "膛线",
+        "serration"
+      ],
+      "slot": "primary",
+      "effects": {
+        "baseDamage": 1.65
+      }
+    },
+    {
+      "canonical": "Heavy Caliber",
+      "displayName": "重口径",
+      "aliases": [
+        "重口径",
+        "heavy caliber"
+      ],
+      "slot": "primary",
+      "effects": {
+        "baseDamage": 1.65
+      }
+    },
+    {
+      "canonical": "Galvanized Chamber",
+      "displayName": "镀层 分裂膛室",
+      "aliases": [
+        "镀层弹膛",
+        "镀层多重",
+        "galvanized chamber",
+        "镀层 分裂膛室",
+        "镀层分裂膛室"
+      ],
+      "slot": "primary",
+      "effects": {
+        "multishot": 2.3
+      }
+    },
+    {
+      "canonical": "Split Chamber",
+      "displayName": "分裂膛室",
+      "aliases": [
+        "分裂膛室",
+        "分裂",
+        "split chamber"
+      ],
+      "slot": "primary",
+      "effects": {
+        "multishot": 0.9
+      }
+    },
+    {
+      "canonical": "Critical Delay",
+      "displayName": "关键延迟",
+      "aliases": [
+        "关键延迟",
+        "critical delay"
+      ],
+      "slot": "primary",
+      "effects": {
+        "critChance": 2,
+        "fireRate": -0.2
+      }
+    },
+    {
+      "canonical": "Point Strike",
+      "displayName": "致命一击",
+      "aliases": [
+        "致命一击",
+        "point strike"
+      ],
+      "slot": "primary",
+      "effects": {
+        "critChance": 1.5
+      }
+    },
+    {
+      "canonical": "Vital Sense",
+      "displayName": "弱点感应",
+      "aliases": [
+        "弱点感应",
+        "vital sense"
+      ],
+      "slot": "primary",
+      "effects": {
+        "critDamage": 1.2
+      }
+    },
+    {
+      "canonical": "Hammer Shot",
+      "displayName": "重锤射击",
+      "aliases": [
+        "重锤射击",
+        "重锤",
+        "hammer shot"
+      ],
+      "slot": "primary",
+      "effects": {
+        "critDamage": 0.6,
+        "statusChance": 0.8
+      }
+    },
+    {
+      "canonical": "Vile Acceleration",
+      "displayName": "卑劣加速",
+      "aliases": [
+        "卑劣加速",
+        "卑劣",
+        "vile acceleration"
+      ],
+      "slot": "primary",
+      "effects": {
+        "fireRate": 0.9,
+        "baseDamage": -0.15
+      }
+    },
+    {
+      "canonical": "Speed Trigger",
+      "displayName": "灵敏扳机",
+      "aliases": [
+        "灵敏扳机",
+        "speed trigger"
+      ],
+      "slot": "primary",
+      "effects": {
+        "fireRate": 0.6
+      }
+    },
+    {
+      "canonical": "Shred",
+      "displayName": "撕裂",
+      "aliases": [
+        "撕裂",
+        "shred"
+      ],
+      "slot": "primary",
+      "effects": {
+        "fireRate": 0.3
+      }
+    },
+    {
+      "canonical": "Primed Shred",
+      "displayName": "撕裂 Prime",
+      "aliases": [
+        "撕裂p",
+        "撕裂prime",
+        "primed shred"
+      ],
+      "slot": "primary",
+      "effects": {
+        "fireRate": 0.55
+      }
+    },
+    {
+      "canonical": "Galvanized Aptitude",
+      "displayName": "镀层 步枪才能",
+      "aliases": [
+        "镀层步枪才能",
+        "步枪才能",
+        "镀层才能",
+        "galvanized aptitude",
+        "镀层 步枪才能"
+      ],
+      "slot": "primary",
+      "effects": {
+        "statusChance": 0.8,
+        "baseDamagePerStatus": 0.8,
+        "assumedStatuses": 3
+      },
+      "note": "直伤叠层基伤（不作用于 AOE，且火 DoT 首层锁基伤吃不到后续叠层）"
+    },
+    {
+      "canonical": "Rifle Elementalist",
+      "displayName": "步枪元素师",
+      "aliases": [
+        "步枪元素师",
+        "元素师",
+        "rifle elementalist"
+      ],
+      "slot": "primary",
+      "effects": {
+        "statusDamage": 0.9
+      }
+    },
+    {
+      "canonical": "Primed Cryo Rounds",
+      "displayName": "低温弹头 Prime",
+      "aliases": [
+        "低温弹头p",
+        "冰p",
+        "低温弹头prime",
+        "primed cryo rounds"
+      ],
+      "slot": "primary",
+      "effects": {
+        "elementalDamage": 1.65,
+        "coldDamage": 1.65
+      }
+    },
+    {
+      "canonical": "Cryo Rounds",
+      "displayName": "低温弹头",
+      "aliases": [
+        "低温弹头",
+        "银冰",
+        "cryo rounds"
+      ],
+      "slot": "primary",
+      "effects": {
+        "elementalDamage": 0.9,
+        "coldDamage": 0.9
+      }
+    },
+    {
+      "canonical": "Rime Rounds",
+      "displayName": "白霜弹头",
+      "aliases": [
+        "白霜弹头",
+        "金冰",
+        "rime rounds"
+      ],
+      "slot": "primary",
+      "effects": {
+        "elementalDamage": 0.6,
+        "coldDamage": 0.6,
+        "statusChance": 0.6
+      }
+    },
+    {
+      "canonical": "Infected Clip",
+      "displayName": "污染弹匣",
+      "aliases": [
+        "污染弹匣",
+        "传染蔓延",
+        "银毒",
+        "infected clip"
+      ],
+      "slot": "primary",
+      "effects": {
+        "elementalDamage": 0.9,
+        "toxinDamage": 0.9
+      }
+    },
+    {
+      "canonical": "Malignant Force",
+      "displayName": "致命火力",
+      "aliases": [
+        "致命火力",
+        "金毒",
+        "malignant force"
+      ],
+      "slot": "primary",
+      "effects": {
+        "elementalDamage": 0.6,
+        "toxinDamage": 0.6,
+        "statusChance": 0.6
+      }
+    },
+    {
+      "canonical": "Hellfire",
+      "displayName": "地狱火",
+      "aliases": [
+        "地狱火",
+        "银火",
+        "hellfire"
+      ],
+      "slot": "primary",
+      "effects": {
+        "elementalDamage": 0.9,
+        "heatDamage": 0.9
+      }
+    },
+    {
+      "canonical": "Thermite Rounds",
+      "displayName": "铝热焊弹",
+      "aliases": [
+        "铝热焊弹",
+        "金火",
+        "thermite rounds"
+      ],
+      "slot": "primary",
+      "effects": {
+        "elementalDamage": 0.6,
+        "heatDamage": 0.6,
+        "statusChance": 0.6
+      }
+    },
+    {
+      "canonical": "Stormbringer",
+      "displayName": "暴风使者",
+      "aliases": [
+        "暴风使者",
+        "银电",
+        "stormbringer"
+      ],
+      "slot": "primary",
+      "effects": {
+        "elementalDamage": 0.9,
+        "electricDamage": 0.9
+      }
+    },
+    {
+      "canonical": "High Voltage",
+      "displayName": "高压电流",
+      "aliases": [
+        "高压电流",
+        "金电",
+        "high voltage"
+      ],
+      "slot": "primary",
+      "effects": {
+        "elementalDamage": 0.6,
+        "electricDamage": 0.6,
+        "statusChance": 0.6
+      }
+    },
+    {
+      "canonical": "Hunter Munitions",
+      "displayName": "猎人 战备",
+      "aliases": [
+        "猎人切口",
+        "猎切",
+        "hunter munitions",
+        "猎人 战备",
+        "猎人战备"
+      ],
+      "slot": "primary",
+      "effects": {
+        "critSlashProcChance": 0.3
+      }
+    },
+    {
+      "canonical": "Primed Bane of Grineer",
+      "displayName": "灭亡 Grineer Prime",
+      "aliases": [
+        "毁灭g",
+        "g歧视p",
+        "歧视p",
+        "骑士p",
+        "primed bane",
+        "灭亡 Grineer Prime",
+        "灭亡GrineerPrime",
+        "毁灭 Grineer Prime"
+      ],
+      "slot": "primary",
+      "effects": {
+        "factionDamage": 0.55
+      }
+    },
+    {
+      "canonical": "Bane of Grineer",
+      "displayName": "灭亡 Grineer",
+      "aliases": [
+        "灭亡grineer",
+        "g歧视",
+        "歧视卡",
+        "bane of grineer"
+      ],
+      "slot": "primary",
+      "effects": {
+        "factionDamage": 0.3
+      }
+    },
+    {
+      "canonical": "Hornet Strike",
+      "displayName": "黄蜂螫刺",
+      "aliases": [
+        "黄蜂蛰刺",
+        "黄蜂",
+        "hornet strike",
+        "黄蜂螫刺"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "baseDamage": 2.2
+      }
+    },
+    {
+      "canonical": "Galvanized Diffusion",
+      "displayName": "镀层 弹头扩散",
+      "aliases": [
+        "镀层扩散",
+        "扩散",
+        "galvanized diffusion",
+        "镀层 弹头扩散",
+        "镀层弹头扩散"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "multishot": 2.3
+      }
+    },
+    {
+      "canonical": "Barrel Diffusion",
+      "displayName": "弹头扩散",
+      "aliases": [
+        "弹头扩散",
+        "barrel diffusion"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "multishot": 1.2
+      }
+    },
+    {
+      "canonical": "Lethal Torrent",
+      "displayName": "致命洪流",
+      "aliases": [
+        "致命洪流",
+        "洪流",
+        "lethal torrent"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "multishot": 0.6,
+        "fireRate": 0.6
+      }
+    },
+    {
+      "canonical": "Creeping Bullseye",
+      "displayName": "匍匐靶心",
+      "aliases": [
+        "匍匐靶心",
+        "靶心",
+        "creeping bullseye"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "critChance": 2,
+        "fireRate": -0.2
+      }
+    },
+    {
+      "canonical": "Pistol Acuity",
+      "displayName": "敏锐手枪",
+      "aliases": [
+        "敏锐手枪",
+        "手枪敏锐",
+        "副手敏锐",
+        "敏锐",
+        "pistol acuity"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "weakpointDamage": 3.5,
+        "weakpointCritChance": 3.5,
+        "lockMultishot": true
+      }
+    },
+    {
+      "canonical": "Primary Acuity",
+      "displayName": "敏锐主武",
+      "aliases": [
+        "敏锐主武",
+        "主武敏锐",
+        "步枪敏锐",
+        "敏锐",
+        "primary acuity"
+      ],
+      "slot": "primary",
+      "effects": {
+        "weakpointDamage": 3.5,
+        "weakpointCritChance": 3.5,
+        "lockMultishot": true
+      }
+    },
+    {
+      "canonical": "Primed Pistol Gambit",
+      "displayName": "手枪精通 Prime",
+      "aliases": [
+        "手枪精通p",
+        "精通p",
+        "primed pistol gambit"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "critChance": 1.87
+      }
+    },
+    {
+      "canonical": "Primed Target Cracker",
+      "displayName": "弱点专精 Prime",
+      "aliases": [
+        "弱点专精p",
+        "专精p",
+        "primed target cracker"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "critDamage": 1.1
+      }
+    },
+    {
+      "canonical": "Galvanized Shot",
+      "displayName": "镀层 准确射手",
+      "aliases": [
+        "镀层射击",
+        "galvanized shot",
+        "镀层 准确射手",
+        "镀层准确射手"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "statusChance": 0.8,
+        "baseDamagePerStatus": 1.2,
+        "assumedStatuses": 3
+      }
+    },
+    {
+      "canonical": "Primed Heated Charge",
+      "displayName": "火焰装填 Prime",
+      "aliases": [
+        "火焰装填p",
+        "手枪火p",
+        "火p",
+        "primed heated charge"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "elementalDamage": 1.65,
+        "heatDamage": 1.65
+      }
+    },
+    {
+      "canonical": "Pistol Elementalist",
+      "displayName": "手枪元素师",
+      "aliases": [
+        "手枪元素师",
+        "pistol elementalist"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "statusDamage": 0.9,
+        "magazineCapacity": 0.6
+      }
+    },
+    {
+      "canonical": "Primed Pressure Point",
+      "displayName": "压迫点 Prime",
+      "aliases": [
+        "压迫点p",
+        "压迫p",
+        "primed pressure point"
+      ],
+      "slot": "melee",
+      "effects": {
+        "baseDamage": 1.65
+      }
+    },
+    {
+      "canonical": "Sacrificial Pressure",
+      "displayName": "牺牲 压迫点",
+      "aliases": [
+        "牺牲压迫点",
+        "牺牲压迫",
+        "sacrificial pressure",
+        "牺牲 压迫点"
+      ],
+      "slot": "melee",
+      "effects": {
+        "baseDamage": 1.1,
+        "setPairBaseDamage": 1.375
+      }
+    },
+    {
+      "canonical": "Condition Overload",
+      "displayName": "异况超量",
+      "aliases": [
+        "异况超量",
+        "异况",
+        "condition overload"
+      ],
+      "slot": "melee",
+      "effects": {
+        "baseDamagePerStatus": 0.8,
+        "assumedStatuses": 4
+      }
+    },
+    {
+      "canonical": "Galvanized Steel",
+      "displayName": "镀层 斩铁",
+      "aliases": [
+        "镀层斩铁",
+        "镀斩",
+        "galvanized steel",
+        "镀层 斩铁"
+      ],
+      "slot": "melee",
+      "effects": {
+        "critChance": 1.1,
+        "heavyCritDouble": true,
+        "critDamage": 1.2
+      }
+    },
+    {
+      "canonical": "Sacrificial Steel",
+      "displayName": "牺牲 斩铁",
+      "aliases": [
+        "牺牲斩铁",
+        "牲斩",
+        "sacrificial steel",
+        "牺牲 斩铁"
+      ],
+      "slot": "melee",
+      "effects": {
+        "critChance": 2.2,
+        "setPairCritChance": 2.75,
+        "heavyCritDouble": true
+      }
+    },
+    {
+      "canonical": "True Steel",
+      "displayName": "斩铁",
+      "aliases": [
+        "斩铁",
+        "true steel"
+      ],
+      "slot": "melee",
+      "effects": {
+        "critChance": 1.2,
+        "heavyCritDouble": true
+      }
+    },
+    {
+      "canonical": "Blood Rush",
+      "displayName": "急进猛突",
+      "aliases": [
+        "急进猛突",
+        "急进",
+        "blood rush"
+      ],
+      "slot": "melee",
+      "effects": {
+        "comboCritChancePerTier": 0.4
+      }
+    },
+    {
+      "canonical": "Organ Shatter",
+      "displayName": "肢解",
+      "aliases": [
+        "肢解",
+        "organ shatter"
+      ],
+      "slot": "melee",
+      "effects": {
+        "critDamage": 0.9
+      }
+    },
+    {
+      "canonical": "Amalgam Organ Shatter",
+      "displayName": "并合 肢解",
+      "aliases": [
+        "并合肢解",
+        "amalgam organ shatter",
+        "并合 肢解"
+      ],
+      "slot": "melee",
+      "effects": {
+        "critDamage": 0.85
+      },
+      "note": "重击准备速度（+60%）对重型震地（Heavy Slam）完全不生效；震地流带它比普通肢解少 5% 暴伤且副词条白费，震地不需要为了重击准备速度带并合 肢解。"
+    },
+    {
+      "canonical": "Gladiator Might",
+      "displayName": "角斗士 威猛",
+      "aliases": [
+        "角斗士威猛",
+        "威猛",
+        "gladiator might",
+        "角斗士 威猛"
+      ],
+      "slot": "melee",
+      "effects": {
+        "critDamage": 0.6,
+        "comboCritChancePerTier": 0.1
+      }
+    },
+    {
+      "canonical": "Killing Blow",
+      "displayName": "一击必杀",
+      "aliases": [
+        "一击必杀",
+        "killing blow"
+      ],
+      "slot": "melee",
+      "effects": {
+        "heavyBaseDamage": 1.2
+      },
+      "note": "重击准备速度（+60%）对重型震地（Heavy Slam）完全不生效！震地只吃它进基伤乘区的 +120% 伤害，会被压迫点 Prime / 灵化基伤严重稀释；常规震地配卡不带一击必杀，优先震波（+200% 独立震地乘区）与邪恶蓄力。"
+    },
+    {
+      "canonical": "Seismic Wave",
+      "displayName": "震波",
+      "aliases": [
+        "震波",
+        "seismic wave"
+      ],
+      "slot": "melee",
+      "effects": {
+        "slamDamage": 2
+      },
+      "note": "独立震地乘区（+200%，总伤直接 ×3），不与压迫点/灵化基伤稀释，是重型震地流核心增伤卡（远强于进基伤区且准备速度无效的一击必杀）。"
+    },
+    {
+      "canonical": "Galvanized Elementalist",
+      "displayName": "镀层 元素师",
+      "aliases": [
+        "镀层元素师",
+        "近战元素师",
+        "galvanized elementalist",
+        "镀层 元素师"
+      ],
+      "slot": "melee",
+      "effects": {
+        "statusDamage": 0.8,
+        "statusChance": 1.2
+      }
+    },
+    {
+      "canonical": "Primed Fever Strike",
+      "displayName": "热病打击 Prime",
+      "aliases": [
+        "热病打击p",
+        "毒p",
+        "热病p",
+        "primed fever strike"
+      ],
+      "slot": "melee",
+      "effects": {
+        "elementalDamage": 1.65,
+        "toxinDamage": 1.65
+      }
+    },
+    {
+      "canonical": "Volatile Quick Return",
+      "displayName": "易爆速返",
+      "aliases": [
+        "易爆速返",
+        "速返",
+        "volatile quick return"
+      ],
+      "slot": "melee",
+      "effects": {
+        "baseDamage": 1
+      }
+    },
+    {
+      "canonical": "Tenacious Bond",
+      "displayName": "坚韧连结",
+      "aliases": [
+        "坚韧连结",
+        "坚韧",
+        "tenacious bond"
+      ],
+      "slot": "companion",
+      "effects": {
+        "flatCritDamage": 1.2
+      }
+    },
+    {
+      "canonical": "Reinforced Bond",
+      "displayName": "强固连结",
+      "aliases": [
+        "强固连结",
+        "强固连结射速"
+      ],
+      "slot": "companion",
+      "effects": {
+        "fireRate": 0.6
+      }
+    },
+    {
+      "canonical": "Energized Munitions",
+      "displayName": "充沛军需",
+      "aliases": [
+        "充沛军需",
+        "充沛",
+        "energized munitions"
+      ],
+      "slot": "warframe",
+      "effects": {
+        "ammoEfficiencyBucketA": 0.75
+      }
+    },
+    {
+      "canonical": "Weeping Wounds",
+      "displayName": "创口溃烂",
+      "aliases": [
+        "创口溃烂",
+        "weeping wounds"
+      ],
+      "slot": "melee",
+      "effects": {
+        "statusChance": 4.4
+      }
+    },
+    {
+      "canonical": "Primed Reach",
+      "displayName": "剑风 Prime",
+      "aliases": [
+        "剑风p",
+        "剑风prime",
+        "primed reach"
+      ],
+      "slot": "melee",
+      "effects": {}
+    },
+    {
+      "canonical": "Spring-Loaded Blade",
+      "displayName": "簧压刀刃",
+      "aliases": [
+        "簧压刀刃",
+        "spring-loaded blade"
+      ],
+      "slot": "melee",
+      "effects": {}
+    },
+    {
+      "canonical": "Shocking Touch",
+      "displayName": "电击触点",
+      "aliases": [
+        "电击触点",
+        "shocking touch"
+      ],
+      "slot": "melee",
+      "effects": {
+        "elementalDamage": 0.9,
+        "electricDamage": 0.9
+      }
+    },
+    {
+      "canonical": "Primed Fury",
+      "displayName": "狂暴 Prime",
+      "aliases": [
+        "狂暴p",
+        "狂暴prime",
+        "primed fury"
+      ],
+      "slot": "melee",
+      "effects": {
+        "fireRate": 0.55
+      }
+    },
+    {
+      "canonical": "Quickening",
+      "displayName": "加速",
+      "aliases": [
+        "加速",
+        "quickening"
+      ],
+      "slot": "melee",
+      "effects": {
+        "fireRate": 0.4
+      }
+    },
+    {
+      "canonical": "Vicious Frost",
+      "displayName": "蚀骨寒霜",
+      "aliases": [
+        "蚀骨寒霜",
+        "vicious frost"
+      ],
+      "slot": "melee",
+      "effects": {
+        "elementalDamage": 0.6,
+        "coldDamage": 0.6,
+        "statusChance": 0.6
+      }
+    },
+    {
+      "canonical": "Virulent Scourge",
+      "displayName": "剧毒灾害",
+      "aliases": [
+        "剧毒灾害",
+        "virulent scourge"
+      ],
+      "slot": "melee",
+      "effects": {
+        "elementalDamage": 0.6,
+        "toxinDamage": 0.6,
+        "statusChance": 0.6
+      }
+    },
+    {
+      "canonical": "Corrupt Charge",
+      "displayName": "邪恶蓄力",
+      "aliases": [
+        "邪恶蓄力",
+        "corrupt charge"
+      ],
+      "slot": "melee",
+      "effects": {}
+    },
+    {
+      "canonical": "Galvanized Reflex",
+      "displayName": "镀层 增幅线圈",
+      "aliases": [
+        "镀层增幅线圈",
+        "增幅线圈",
+        "galvanized reflex"
+      ],
+      "slot": "melee",
+      "effects": {}
+    },
+    {
+      "canonical": "Boreal's Contempt",
+      "displayName": "诡文枭主之鄙",
+      "aliases": [
+        "诡文枭主之鄙",
+        "boreal's contempt"
+      ],
+      "slot": "melee",
+      "effects": {
+        "baseDamage": 0.9,
+        "statusDamage": 0.6
+      }
+    },
+    {
+      "canonical": "Pistol Pestilence",
+      "displayName": "瘟疫手枪",
+      "aliases": [
+        "瘟疫手枪",
+        "金毒",
+        "手枪金毒",
+        "副手金毒",
+        "pistol pestilence"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "elementalDamage": 0.6,
+        "toxinDamage": 0.6,
+        "statusChance": 0.6
+      }
+    },
+    {
+      "canonical": "Frostbite",
+      "displayName": "结霜侵蚀",
+      "aliases": [
+        "结霜侵蚀",
+        "金冰",
+        "手枪金冰",
+        "副手金冰",
+        "frostbite"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "elementalDamage": 0.6,
+        "coldDamage": 0.6,
+        "statusChance": 0.6
+      }
+    },
+    {
+      "canonical": "Scorch",
+      "displayName": "灼痕焦点",
+      "aliases": [
+        "灼痕焦点",
+        "金火",
+        "手枪金火",
+        "副手金火",
+        "焦灼",
+        "scorch"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "elementalDamage": 0.6,
+        "heatDamage": 0.6,
+        "statusChance": 0.6
+      }
+    },
+    {
+      "canonical": "Deep Freeze",
+      "displayName": "深层冷冻",
+      "aliases": [
+        "深层冷冻",
+        "deep freeze"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "elementalDamage": 0.9,
+        "coldDamage": 0.9
+      }
+    },
+    {
+      "canonical": "Pathogen Rounds",
+      "displayName": "病原弹头",
+      "aliases": [
+        "病原弹头",
+        "pathogen rounds"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "elementalDamage": 0.9,
+        "toxinDamage": 0.9
+      }
+    },
+    {
+      "canonical": "Primed Convulsion",
+      "displayName": "痉挛 Prime",
+      "aliases": [
+        "痉挛p",
+        "痉挛prime",
+        "primed convulsion"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "elementalDamage": 1.65,
+        "electricDamage": 1.65
+      }
+    },
+    {
+      "canonical": "Amalgam Barrel Diffusion",
+      "displayName": "并合 弹头扩散",
+      "aliases": [
+        "并合弹头扩散",
+        "amalgam barrel diffusion"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "multishot": 1.1
+      }
+    },
+    {
+      "canonical": "Magnum Force",
+      "displayName": "重装火力",
+      "aliases": [
+        "重装火力",
+        "magnum force"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "baseDamage": 1.65
+      }
+    },
+    {
+      "canonical": "Merciless Gunfight",
+      "displayName": "无情枪斗",
+      "aliases": [
+        "无情枪斗",
+        "merciless gunfight"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "critDamage": 0.45
+      }
+    },
+    {
+      "canonical": "Sentient Surge",
+      "displayName": "Sentient 涌现",
+      "aliases": [
+        "sentient涌现",
+        "sentient surge"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "critChance": 2.4,
+        "statusChance": 2.4
+      }
+    },
+    {
+      "canonical": "Amalgam Serration",
+      "displayName": "并合 膛线",
+      "aliases": [
+        "并合膛线",
+        "amalgam serration"
+      ],
+      "slot": "primary",
+      "effects": {
+        "baseDamage": 1.55
+      }
+    },
+    {
+      "canonical": "Galvanized Scope",
+      "displayName": "镀层 氩晶瞄具",
+      "aliases": [
+        "镀层氩晶瞄具",
+        "氩晶瞄具",
+        "galvanized scope"
+      ],
+      "slot": "primary",
+      "effects": {
+        "critChance": 3.2
+      }
+    },
+    {
+      "canonical": "Galvanized Hell",
+      "displayName": "镀层 地狱弹膛",
+      "aliases": [
+        "镀层地狱弹膛",
+        "地狱弹膛",
+        "galvanized hell"
+      ],
+      "slot": "primary",
+      "effects": {
+        "multishot": 2.3
+      }
+    },
+    {
+      "canonical": "Galvanized Savvy",
+      "displayName": "镀层 通晓霰弹枪",
+      "aliases": [
+        "镀层通晓霰弹枪",
+        "通晓霰弹枪",
+        "galvanized savvy"
+      ],
+      "slot": "primary",
+      "effects": {
+        "statusChance": 0.8,
+        "baseDamagePerStatus": 0.8,
+        "assumedStatuses": 3
+      }
+    },
+    {
+      "canonical": "Primed Point Blank",
+      "displayName": "抵近射击 Prime",
+      "aliases": [
+        "抵近射击p",
+        "抵近射击prime",
+        "primed point blank"
+      ],
+      "slot": "primary",
+      "effects": {
+        "baseDamage": 1.65
+      }
+    },
+    {
+      "canonical": "Primed Ravage",
+      "displayName": "破灭 Prime",
+      "aliases": [
+        "破灭p",
+        "破灭prime",
+        "primed ravage"
+      ],
+      "slot": "primary",
+      "effects": {
+        "critDamage": 1.1
+      }
+    },
+    {
+      "canonical": "Critical Deceleration",
+      "displayName": "降速暴击",
+      "aliases": [
+        "降速暴击",
+        "critical deceleration"
+      ],
+      "slot": "primary",
+      "effects": {
+        "critChance": 2,
+        "fireRate": -0.2
+      }
+    },
+    {
+      "canonical": "Shotgun Elementalist",
+      "displayName": "霰弹枪元素师",
+      "aliases": [
+        "霰弹枪元素师",
+        "shotgun elementalist"
+      ],
+      "slot": "primary",
+      "effects": {
+        "statusDamage": 0.9,
+        "magazineCapacity": 0.6
+      }
+    },
+    {
+      "canonical": "Shotgun Barrage",
+      "displayName": "霰弹弹幕",
+      "aliases": [
+        "霰弹弹幕",
+        "shotgun barrage"
+      ],
+      "slot": "primary",
+      "effects": {
+        "fireRate": 0.9
+      }
+    },
+    {
+      "canonical": "Toxic Barrage",
+      "displayName": "毒素弹幕",
+      "aliases": [
+        "毒素弹幕",
+        "toxic barrage"
+      ],
+      "slot": "primary",
+      "effects": {
+        "elementalDamage": 0.6,
+        "toxinDamage": 0.6,
+        "statusChance": 0.6
+      }
+    },
+    {
+      "canonical": "Contagious Spread",
+      "displayName": "传染蔓延",
+      "aliases": [
+        "传染蔓延",
+        "contagious spread"
+      ],
+      "slot": "primary",
+      "effects": {
+        "elementalDamage": 0.9,
+        "toxinDamage": 0.9
+      }
+    },
+    {
+      "canonical": "Primed Charged Shell",
+      "displayName": "充电弹头 Prime",
+      "aliases": [
+        "充电弹头p",
+        "充电弹头prime",
+        "primed charged shell"
+      ],
+      "slot": "primary",
+      "effects": {
+        "elementalDamage": 1.65,
+        "electricDamage": 1.65
+      }
+    },
+    {
+      "canonical": "Primed Chilling Grasp",
+      "displayName": "急冻控场 Prime",
+      "aliases": [
+        "急冻控场p",
+        "急冻控场prime",
+        "primed chilling grasp"
+      ],
+      "slot": "primary",
+      "effects": {
+        "elementalDamage": 1.65,
+        "coldDamage": 1.65
+      }
+    },
+    {
+      "canonical": "Chilling Reload",
+      "displayName": "激冷装填",
+      "aliases": [
+        "激冷装填",
+        "chilling reload"
+      ],
+      "slot": "primary",
+      "effects": {
+        "elementalDamage": 0.6,
+        "coldDamage": 0.6,
+        "reloadSpeed": 0.4
+      }
+    },
+    {
+      "canonical": "Frigid Blast",
+      "displayName": "冰冷疾风",
+      "aliases": [
+        "冰冷疾风",
+        "frigid blast"
+      ],
+      "slot": "primary",
+      "effects": {
+        "elementalDamage": 0.6,
+        "coldDamage": 0.6,
+        "statusChance": 0.6
+      }
+    },
+    {
+      "canonical": "Incendiary Coat",
+      "displayName": "燃烧外壳",
+      "aliases": [
+        "燃烧外壳",
+        "incendiary coat"
+      ],
+      "slot": "primary",
+      "effects": {
+        "elementalDamage": 0.9,
+        "heatDamage": 0.9
+      }
+    },
+    {
+      "canonical": "Primed Firestorm",
+      "displayName": "烈焰风暴 Prime",
+      "aliases": [
+        "烈焰风暴p",
+        "烈焰风暴prime",
+        "primed firestorm"
+      ],
+      "slot": "primary",
+      "effects": {}
+    },
+    {
+      "canonical": "Thermite Rounds",
+      "displayName": "铝热焊弹",
+      "aliases": [
+        "铝热焊弹",
+        "金火",
+        "步枪金火",
+        "主手金火",
+        "thermite rounds"
+      ],
+      "slot": "primary",
+      "effects": {
+        "elementalDamage": 0.6,
+        "heatDamage": 0.6,
+        "statusChance": 0.6
+      }
+    },
+    {
+      "canonical": "Volcanic Edge",
+      "displayName": "火山刃",
+      "aliases": [
+        "火山刃",
+        "金火",
+        "近战金火",
+        "volcanic edge"
+      ],
+      "slot": "melee",
+      "effects": {
+        "elementalDamage": 0.6,
+        "heatDamage": 0.6,
+        "statusChance": 0.6
+      }
+    },
+    {
+      "canonical": "Jolt",
+      "displayName": "电流震击",
+      "aliases": [
+        "电流震击",
+        "金电",
+        "手枪金电",
+        "副手金电",
+        "jolt"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "elementalDamage": 0.6,
+        "electricDamage": 0.6,
+        "statusChance": 0.6
+      }
+    },
+    {
+      "canonical": "Primed Expel Grineer",
+      "displayName": "驱逐 Grineer Prime",
+      "aliases": [
+        "驱逐grineerprime",
+        "驱逐grineerp",
+        "驱逐p",
+        "手枪歧视p",
+        "副手歧视p",
+        "派系歧视p",
+        "派系歧视prime",
+        "派系p",
+        "歧视p",
+        "骑士p",
+        "primed expel grineer"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "factionDamage": 0.55
+      }
+    },
+    {
+      "canonical": "Primed Smite Grineer",
+      "displayName": "毁灭 Grineer Prime",
+      "aliases": [
+        "毁灭grineerprime",
+        "毁灭grineerp",
+        "近战歧视p",
+        "派系歧视p",
+        "派系歧视prime",
+        "派系p",
+        "歧视p",
+        "骑士p",
+        "primed smite grineer"
+      ],
+      "slot": "melee",
+      "effects": {
+        "factionDamage": 0.55
+      }
+    }
+  ],
+  "weaponOverrides": {
+    "Torid": {
+      "incarnonDefault": true,
+      "isBeam": true,
+      "incarnonBonus": {
+        "critChance": 0.15,
+        "statusChance": 0.15,
+        "baseDamageBonus": 14
+      },
+      "defaultBuildStyle": "病毒火",
+      "buildStyles": {
+        "病毒火": {
+          "isDoT": true,
+          "dotElement": "heat",
+          "baseMods": [
+            "镀层 分裂膛室",
+            "关键延迟",
+            "弱点感应",
+            "白霜弹头",
+            "致命火力",
+            "地狱火",
+            "镀层 步枪才能",
+            "坚韧连结"
+          ],
+          "defaultArcane": "主要·无情"
+        },
+        "腐蚀冰": {
+          "isDoT": false,
+          "baseMods": [
+            "镀层 分裂膛室",
+            "关键延迟",
+            "弱点感应",
+            "低温弹头 Prime",
+            "暴风使者",
+            "镀层 步枪才能",
+            "卑劣加速",
+            "坚韧连结"
+          ],
+          "defaultArcane": "主要·霜冻"
+        }
+      }
+    },
+    "Magistar": {
+      "incarnonDefault": true,
+      "defaultAttackMode": "slam",
+      "incarnonBonus": {
+        "critChance": 0.16,
+        "critDamage": 1,
+        "modBaseDamage": 1
+      },
+      "defaultBuildStyle": "震地",
+      "buildStyles": {
+        "震地": {
+          "isDoT": false,
+          "isHeavyAttack": true,
+          "isSlam": true,
+          "headshotAllowed": false,
+          "baseMods": [
+            "压迫点 Prime",
+            "镀层 斩铁",
+            "急进猛突",
+            "角斗士 威猛",
+            "热病打击 Prime"
+          ],
+          "defaultArcane": "近战·暴露"
+        }
+      }
+    },
+    "Sancti Magistar": {
+      "incarnonDefault": true,
+      "defaultAttackMode": "slam",
+      "incarnonBonus": {
+        "critChance": 0.12,
+        "critDamage": 0.6,
+        "modBaseDamage": 1
+      },
+      "defaultBuildStyle": "震地",
+      "buildStyles": {
+        "震地": {
+          "isDoT": false,
+          "isHeavyAttack": true,
+          "isSlam": true,
+          "headshotAllowed": false,
+          "baseMods": [
+            "压迫点 Prime",
+            "镀层 斩铁",
+            "急进猛突",
+            "角斗士 威猛",
+            "热病打击 Prime"
+          ],
+          "defaultArcane": "近战·暴露"
+        }
+      }
+    },
+    "Burston Prime": {
+      "incarnonDefault": true,
+      "incarnonBonus": {
+        "critChance": 0.24,
+        "critDamage": 0.6
+      },
+      "aoeSplit": {
+        "directRatio": 0.5,
+        "aoeRatio": 0.5,
+        "aoeScalesWithMultishot": false
+      }
+    },
+    "Epitaph": {
+      "modes": {
+        "primary": {
+          "attackNames": [
+            "Charged Shot"
+          ],
+          "headshotAllowed": true,
+          "label": "主要（蓄力直击）"
+        },
+        "secondary": {
+          "attackNames": [
+            "Uncharged Direct Hit",
+            "Uncharged AoE"
+          ],
+          "headshotAllowed": false,
+          "label": "次要（弹头 + AOE）"
+        },
+        "aoe": {
+          "attackNames": [
+            "Uncharged AoE"
+          ],
+          "headshotAllowed": false,
+          "label": "炸比（仅 AOE，不含直击）"
+        }
+      },
+      "defaultAttackMode": "primary"
+    },
+    "Epitaph Prime": {
+      "modes": {
+        "primary": {
+          "attackNames": [
+            "Charged Shot"
+          ],
+          "headshotAllowed": true,
+          "label": "主要（蓄力直击）"
+        },
+        "secondary": {
+          "attackNames": [
+            "Uncharged Direct Hit",
+            "Uncharged AoE"
+          ],
+          "headshotAllowed": false,
+          "label": "次要（弹头 + AOE）"
+        },
+        "aoe": {
+          "attackNames": [
+            "Uncharged AoE"
+          ],
+          "headshotAllowed": false,
+          "label": "炸比（仅 AOE，不含直击）"
+        }
+      },
+      "defaultAttackMode": "primary"
+    },
+    "Verglas": {
+      "isBeam": true
+    },
+    "Verglas Prime": {
+      "isBeam": true
+    },
+    "Dual Toxocyst": {
+      "incarnonDefault": true,
+      "incarnonBonus": {
+        "critChance": 0.2,
+        "critDamage": 0.6
+      },
+      "passiveBonuses": {
+        "elementalDamage": 1.0,
+        "toxinDamage": 1.0,
+        "fireRate": 1.5
+      },
+      "passiveNote": "已计入毒囊双枪爆头被动兴奋状态（+100% 毒素元素、+150% 射速、免消耗弹药；主要模式与灵化模式均生效，灵化模式额外带弹头 5m 弹射）。",
+      "buildStyles": {
+        "暴率无情": {
+          "isDoT": true,
+          "dotElement": "heat",
+          "baseMods": [
+            "并合 弹头扩散",
+            "瘟疫手枪",
+            "弱点专精 Prime",
+            "匍匐靶心",
+            "黄蜂螫刺",
+            "痉挛 Prime",
+            "无情枪斗",
+            "火焰装填 Prime"
+          ],
+          "defaultArcane": "次要·无情"
+        },
+        "穿透失活": {
+          "isDoT": true,
+          "dotElement": "heat",
+          "baseMods": [
+            "并合 弹头扩散",
+            "瘟疫手枪",
+            "弱点专精 Prime",
+            "致命洪流",
+            "黄蜂螫刺",
+            "痉挛 Prime",
+            "无情枪斗",
+            "火焰装填 Prime"
+          ],
+          "defaultArcane": "次要·失活"
+        }
+      }
+    },
+    "Felarx": {
+      "incarnonDefault": false,
+      "defaultAttackMode": "primary",
+      "gunCoMode": "multiplicative",
+      "devouringAttrition": true,
+      "evoBaseCritChanceDelta": -0.1,
+      "evoBaseStatusChanceDelta": 0.1,
+      "passiveNote": "镀层 通晓霰弹枪对逐枭直击为独立最终乘算（不进基伤乘区，不稀释基伤）；四进化 -10% 基础暴率/+10% 触发，五进化不暴击时 50% 概率 +2000% 伤害（默认按不暴击期望 11× 计算，负暴率正收益、不叠双暴）。"
+    },
+    "Phenmor": {
+      "incarnonDefault": true,
+      "devouringAttrition": true,
+      "evoBaseCritChanceDelta": -0.1,
+      "passiveNote": "灵化五进化不暴击时 50% 概率 +2000% 伤害（默认按不暴击期望 11× 计算，负暴率正收益、不叠双暴）。"
+    },
+    "Laetum": {
+      "incarnonDefault": true,
+      "devouringAttrition": true,
+      "evoBaseCritChanceDelta": -0.1,
+      "passiveNote": "灵化五进化不暴击时 50% 概率 +2000% 伤害（默认按不暴击期望 11× 计算，负暴率正收益、不叠双暴）。"
+    },
+    "Nataruk": {
+      "gunCoMode": "multiplicative",
+      "passiveNote": "镀层 步枪才能对太始弓蓄力/完美射击直击为独立最终乘算（不进基伤乘区）。"
+    },
+    "Stahlta": {
+      "gunCoMode": "multiplicative",
+      "passiveNote": "镀层 步枪才能对钢刃步枪主要全自动直击为独立最终乘算（次要爆炸范围伤不吃）。"
+    },
+    "Miter": {
+      "gunCoMode": "multiplicative",
+      "passiveNote": "镀层 步枪才能对米特尔直击为独立最终乘算（不进基伤乘区）。"
+    },
+    "Exergis": {
+      "gunCoMode": "multiplicative",
+      "passiveNote": "镀层 通晓霰弹枪对晶能放射器直击为独立最终乘算（不进基伤乘区）。"
+    },
+    "Knell Prime": {
+      "passiveNote": "爆头触发「丧钟鸣响」：短时间内变为无限弹药（免换弹，可连续爆头刷新）并叠加额外暴伤与触发几率（最多 3 层），基础暴率 40%/暴伤 2x；无限子弹状态下射速与多重收益极高。"
+    },
+    "Knell": {
+      "passiveNote": "爆头触发「丧钟鸣响」：短时间内变为无限弹药（免换弹，可连续爆头刷新）并叠加额外暴伤与触发几率（最多 3 层），基础暴率 20%/暴伤 1.5x；无限子弹状态下射速与多重收益极高。"
+    }
+  }
+}

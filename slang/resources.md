@@ -11,7 +11,6 @@
 模式：追加
 
 ## Moonflesh
-规范名：Moonflesh
 别名：月华脯
 模式：追加
 
@@ -265,4 +264,84 @@
 
 ## Ayatan Amber Star
 别名：橙星星、黄星星
+模式：追加
+
+## Anarch Inductor
+别名：自由派感应器
+模式：追加
+
+## Apexis Gouger
+别名：顶级开膛手
+模式：追加
+
+## Blattodea Skitter
+别名：蜚蠊疾行者
+模式：追加
+
+## Chimeric Distillate
+别名：嵌合蒸馏液
+模式：追加
+
+## Chips
+别名：筹码
+模式：追加
+
+## Coleoptera Lashalus
+别名：拉沙利鞘翅虫
+模式：追加
+
+## Coprophage Feaster
+别名：食粪饕客
+模式：追加
+
+## Distilled Lashali
+别名：提纯拉沙利
+模式：追加
+
+## Fornax Alliance Ace Card
+别名：熔城联盟 A 牌
+模式：追加
+
+## Fornax Alliance Jack Card
+别名：熔城联盟 J 牌
+模式：追加
+
+## Fornax Alliance Joker Card
+别名：熔城联盟小丑牌
+模式：追加
+
+## Fornax Alliance King Card
+别名：熔城联盟 K 牌
+模式：追加
+
+## Fornax Alliance Queen Card
+别名：熔城联盟 Q 牌
+模式：追加
+
+## Hive-Drowned Core
+别名：巢溺核心
+模式：追加
+
+## Hydraulystic Fluid
+别名：液压流体
+模式：追加
+
+## Lastbloom Signet
+别名：终绽图章
+模式：追加
+
+## Mantodea Imperatrix
+别名：螳螂女皇
+模式：追加
+
+## Sentient Vitalizer
+别名：Sentient 活化剂
+模式：追加
+
+## Universal Amniotika
+别名：通用羊水
+模式：追加
+
+## Vespidae Lashalus
+别名：拉沙利胡蜂
 模式：追加

@@ -227,10 +227,6 @@
 别名：骨葬
 模式：追加
 
-## Grattler
-别名：葛炮
-模式：追加
-
 ## Heliocor
 别名：扫描锤
 模式：追加
@@ -265,6 +261,10 @@
 
 ## Kuva Bramma
 别名：布拉玛、赤毒布拉玛
+模式：追加
+
+## Kuva Grattler
+别名：葛炮、赤毒葛炮
 模式：追加
 
 ## Kuva Nukor
@@ -394,4 +394,12 @@
 
 ## Balla
 别名：轻短刀
+模式：追加
+
+## Kompressa
+别名：卡帕
+模式：追加
+
+## Kompressa Prime
+别名：卡帕 Prime、卡帕Prime、卡帕p、卡帕P
 模式：追加

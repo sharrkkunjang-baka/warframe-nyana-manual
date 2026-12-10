@@ -1,0 +1,1193 @@
+{
+  "schemaVersion": 1,
+  "description": "配卡库（source/builds/武器/）武器日常配卡基线；乘区计算优先取本表日常配卡，无日常配卡时枪械回退病毒火、近战回退纯电侵染8件套。",
+  "defaultFallbacks": {
+    "primary": {
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "膛线",
+        "镀层 分裂膛室",
+        "关键延迟",
+        "弱点感应",
+        "白霜弹头",
+        "致命火力",
+        "地狱火"
+      ],
+      "arcane": "主要·无情"
+    },
+    "secondary": {
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "黄蜂螫刺",
+        "镀层 弹头扩散",
+        "手枪精通 Prime",
+        "弱点专精 Prime",
+        "瘟疫手枪",
+        "结霜侵蚀",
+        "火焰装填 Prime"
+      ],
+      "arcane": "次要·无情"
+    },
+    "melee": {
+      "buildStyle": "纯电侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "压迫点 Prime",
+        "镀层 斩铁",
+        "急进猛突",
+        "创口溃烂",
+        "剑风 Prime",
+        "簧压刀刃",
+        "电击触点",
+        "镀层 元素师"
+      ],
+      "arcane": "近战·侵染"
+    }
+  },
+  "byWeapon": {
+    "Kuva Nukor": {
+      "sourceBuild": "副手/努寇微波枪/日常.md",
+      "title": "日常病毒火",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "瘟疫手枪",
+        "结霜侵蚀",
+        "镀层 准确射手",
+        "火焰装填 Prime",
+        "弱点专精 Prime",
+        "镀层 弹头扩散",
+        "黄蜂螫刺",
+        "致命洪流"
+      ],
+      "arcane": "次要·失活"
+    },
+    "Nukor": {
+      "sourceBuild": "副手/努寇微波枪/日常.md",
+      "title": "日常病毒火",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "瘟疫手枪",
+        "结霜侵蚀",
+        "镀层 准确射手",
+        "火焰装填 Prime",
+        "弱点专精 Prime",
+        "镀层 弹头扩散",
+        "黄蜂螫刺",
+        "致命洪流"
+      ],
+      "arcane": "次要·失活"
+    },
+    "Nataruk": {
+      "sourceBuild": "主手/太始弓/日常.md",
+      "title": "日常病毒火",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "污染弹匣",
+        "低温弹头 Prime",
+        "铝热焊弹",
+        "卑劣加速",
+        "膛线",
+        "镀层 分裂膛室",
+        "弱点感应",
+        "关键延迟"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Phantasma Prime": {
+      "sourceBuild": "主手/幻离子/日常.md",
+      "title": "日常",
+      "buildStyle": "病毒电",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "霰弹枪元素师",
+        "激冷装填",
+        "抵近射击 Prime",
+        "毒素弹幕",
+        "充电弹头 Prime",
+        "镀层 地狱弹膛",
+        "镀层 通晓霰弹枪"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Phantasma": {
+      "sourceBuild": "主手/幻离子/日常.md",
+      "title": "日常",
+      "buildStyle": "病毒电",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "霰弹枪元素师",
+        "激冷装填",
+        "抵近射击 Prime",
+        "毒素弹幕",
+        "充电弹头 Prime",
+        "镀层 地狱弹膛",
+        "镀层 通晓霰弹枪"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Kuva Zarr": {
+      "sourceBuild": "主手/沙皇/日常.md",
+      "title": "日常不绑定",
+      "buildStyle": "病毒直伤",
+      "isDoT": false,
+      "dotElement": "",
+      "mods": [
+        "重口径",
+        "烈焰风暴 Prime",
+        "膛线",
+        "弱点感应",
+        "关键延迟",
+        "镀层 分裂膛室",
+        "致命火力",
+        "低温弹头 Prime"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Zarr": {
+      "sourceBuild": "主手/沙皇/日常.md",
+      "title": "日常不绑定",
+      "buildStyle": "病毒直伤",
+      "isDoT": false,
+      "dotElement": "",
+      "mods": [
+        "重口径",
+        "烈焰风暴 Prime",
+        "膛线",
+        "弱点感应",
+        "关键延迟",
+        "镀层 分裂膛室",
+        "致命火力",
+        "低温弹头 Prime"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Shedu": {
+      "sourceBuild": "主手/舍杜/日常.md",
+      "title": "日常",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "低温弹头 Prime",
+        "污染弹匣",
+        "弱点感应",
+        "烈焰风暴 Prime",
+        "膛线",
+        "镀层 分裂膛室",
+        "地狱火",
+        "关键延迟"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Kuva Sobek": {
+      "sourceBuild": "主手/鳄神/日常.md",
+      "title": "日用连锁清图",
+      "buildStyle": "纯毒",
+      "isDoT": true,
+      "dotElement": "toxin",
+      "mods": [
+        "酸性弹药",
+        "霰弹枪元素师",
+        "镀层 地狱弹膛",
+        "破灭 Prime",
+        "霰弹弹幕",
+        "抵近射击 Prime",
+        "降速暴击",
+        "传染蔓延"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Sobek": {
+      "sourceBuild": "主手/鳄神/日常.md",
+      "title": "日用连锁清图",
+      "buildStyle": "纯毒",
+      "isDoT": true,
+      "dotElement": "toxin",
+      "mods": [
+        "酸性弹药",
+        "霰弹枪元素师",
+        "镀层 地狱弹膛",
+        "破灭 Prime",
+        "霰弹弹幕",
+        "抵近射击 Prime",
+        "降速暴击",
+        "传染蔓延"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Tombfinger": {
+      "sourceBuild": "组合枪/墓指/日常.md",
+      "title": "日常",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "低温弹头 Prime",
+        "污染弹匣",
+        "弱点感应",
+        "烈焰风暴 Prime",
+        "膛线",
+        "镀层 分裂膛室",
+        "地狱火",
+        "关键延迟"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Burston Prime": {
+      "sourceBuild": "灵化/主手/伯斯顿/多重.md",
+      "title": "日常多重",
+      "buildStyle": "纯病毒",
+      "isDoT": false,
+      "dotElement": "",
+      "mods": [
+        "镀层 分裂膛室",
+        "弱点感应",
+        "污染弹匣",
+        "镀层 氩晶瞄具",
+        "低温弹头 Prime",
+        "并合 膛线",
+        "关键延迟",
+        "卑劣加速"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Burston": {
+      "sourceBuild": "灵化/主手/伯斯顿/多重.md",
+      "title": "日常多重",
+      "buildStyle": "纯病毒",
+      "isDoT": false,
+      "dotElement": "",
+      "mods": [
+        "镀层 分裂膛室",
+        "弱点感应",
+        "污染弹匣",
+        "镀层 氩晶瞄具",
+        "低温弹头 Prime",
+        "并合 膛线",
+        "关键延迟",
+        "卑劣加速"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Torid": {
+      "sourceBuild": "灵化/主手/托里德/病毒火.md",
+      "title": "病毒火",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "弱点感应",
+        "致命火力",
+        "并合 膛线",
+        "镀层 分裂膛室",
+        "镀层 步枪才能",
+        "低温弹头 Prime",
+        "卑劣加速",
+        "地狱火"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Latron Prime": {
+      "sourceBuild": "灵化/主手/拉特昂/灵化.md",
+      "title": "灵化日常",
+      "buildStyle": "纯病毒",
+      "isDoT": false,
+      "dotElement": "",
+      "mods": [
+        "弱点感应",
+        "卑劣加速",
+        "污染弹匣",
+        "低温弹头 Prime",
+        "重口径",
+        "膛线",
+        "镀层 分裂膛室",
+        "关键延迟"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Latron Wraith": {
+      "sourceBuild": "灵化/主手/拉特昂/灵化.md",
+      "title": "灵化日常",
+      "buildStyle": "纯病毒",
+      "isDoT": false,
+      "dotElement": "",
+      "mods": [
+        "弱点感应",
+        "卑劣加速",
+        "污染弹匣",
+        "低温弹头 Prime",
+        "重口径",
+        "膛线",
+        "镀层 分裂膛室",
+        "关键延迟"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Latron": {
+      "sourceBuild": "灵化/主手/拉特昂/灵化.md",
+      "title": "灵化日常",
+      "buildStyle": "纯病毒",
+      "isDoT": false,
+      "dotElement": "",
+      "mods": [
+        "弱点感应",
+        "卑劣加速",
+        "污染弹匣",
+        "低温弹头 Prime",
+        "重口径",
+        "膛线",
+        "镀层 分裂膛室",
+        "关键延迟"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Felarx": {
+      "sourceBuild": "灵化/主手/逐枭/触发.md",
+      "title": "触发攻坚",
+      "buildStyle": "病毒触发",
+      "isDoT": false,
+      "dotElement": "",
+      "mods": [
+        "霰弹弹幕",
+        "虚弱动能",
+        "毒素弹幕",
+        "急冻控场 Prime",
+        "镀层 地狱弹膛",
+        "抵近射击 Prime",
+        "镀层 通晓霰弹枪",
+        "恶性扩散"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Boar Prime": {
+      "sourceBuild": "灵化/主手/野猪/灵化.md",
+      "title": "灵化病毒火",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "抵近射击 Prime",
+        "冰冷疾风",
+        "毒素弹幕",
+        "燃烧外壳",
+        "降速暴击",
+        "镀层 地狱弹膛",
+        "破灭 Prime",
+        "霰弹弹幕"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Boar": {
+      "sourceBuild": "灵化/主手/野猪/灵化.md",
+      "title": "灵化病毒火",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "抵近射击 Prime",
+        "冰冷疾风",
+        "毒素弹幕",
+        "燃烧外壳",
+        "降速暴击",
+        "镀层 地狱弹膛",
+        "破灭 Prime",
+        "霰弹弹幕"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Ocucor": {
+      "sourceBuild": "副手/视使之触/日用.md",
+      "title": "日用不绑甲",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "并合 弹头扩散",
+        "镀层 准确射手",
+        "Sentient 涌现",
+        "病原弹头",
+        "致命洪流",
+        "弱点专精 Prime",
+        "深层冷冻",
+        "火焰装填 Prime"
+      ],
+      "arcane": "次要·失活"
+    },
+    "Akarius Prime": {
+      "sourceBuild": "副手/阿利乌双枪/失活.md",
+      "title": "失活病毒火",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "瘟疫手枪",
+        "结霜侵蚀",
+        "火焰装填 Prime",
+        "猛烈爆发 Prime",
+        "黄蜂螫刺",
+        "弱点专精 Prime",
+        "镀层 弹头扩散",
+        "重装火力"
+      ],
+      "arcane": "次要·失活"
+    },
+    "Akarius": {
+      "sourceBuild": "副手/阿利乌双枪/失活.md",
+      "title": "失活病毒火",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "瘟疫手枪",
+        "结霜侵蚀",
+        "火焰装填 Prime",
+        "猛烈爆发 Prime",
+        "黄蜂螫刺",
+        "弱点专精 Prime",
+        "镀层 弹头扩散",
+        "重装火力"
+      ],
+      "arcane": "次要·失活"
+    },
+    "Laetum": {
+      "sourceBuild": "灵化/副手/奏凯/触发.md",
+      "title": "攻坚病毒火",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "致命洪流",
+        "镀层 弹头扩散",
+        "病原弹头",
+        "乏能迅敏",
+        "深层冷冻",
+        "黄蜂螫刺",
+        "火焰装填 Prime",
+        "重装火力"
+      ],
+      "arcane": "次要·无情"
+    },
+    "Dual Toxocyst": {
+      "sourceBuild": "灵化/副手/毒囊双枪/触发.md",
+      "title": "日常清杂（暴率无情）",
+      "buildStyle": "腐蚀火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "并合 弹头扩散",
+        "瘟疫手枪",
+        "弱点专精 Prime",
+        "匍匐靶心",
+        "黄蜂螫刺",
+        "痉挛 Prime",
+        "无情枪斗",
+        "火焰装填 Prime"
+      ],
+      "arcane": "次要·无情"
+    },
+    "Furis": {
+      "sourceBuild": "灵化/副手/盗贼/日常.md",
+      "title": "日常病毒火",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "匍匐靶心",
+        "弱点专精 Prime",
+        "结霜侵蚀",
+        "黄蜂螫刺",
+        "瘟疫手枪",
+        "并合 弹头扩散",
+        "致命洪流",
+        "火焰装填 Prime"
+      ],
+      "arcane": "瀑流·耀炎"
+    },
+    "Dex Furis": {
+      "sourceBuild": "灵化/副手/盗贼/日常.md",
+      "title": "日常病毒火",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "匍匐靶心",
+        "弱点专精 Prime",
+        "结霜侵蚀",
+        "黄蜂螫刺",
+        "瘟疫手枪",
+        "并合 弹头扩散",
+        "致命洪流",
+        "火焰装填 Prime"
+      ],
+      "arcane": "瀑流·耀炎"
+    },
+    "MK1-Furis": {
+      "sourceBuild": "灵化/副手/盗贼/日常.md",
+      "title": "日常病毒火",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "匍匐靶心",
+        "弱点专精 Prime",
+        "结霜侵蚀",
+        "黄蜂螫刺",
+        "瘟疫手枪",
+        "并合 弹头扩散",
+        "致命洪流",
+        "火焰装填 Prime"
+      ],
+      "arcane": "瀑流·耀炎"
+    },
+    "Verglas Prime": {
+      "sourceBuild": "同伴/机械/冰凇/病毒火.md",
+      "title": "日用病毒火",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "卑劣加速",
+        "分裂膛室",
+        "弹匣增幅 Prime",
+        "白霜弹头",
+        "致命火力",
+        "膛线",
+        "地狱火",
+        "步枪元素师"
+      ],
+      "arcane": null
+    },
+    "Verglas": {
+      "sourceBuild": "同伴/机械/冰凇/病毒火.md",
+      "title": "日用病毒火",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "卑劣加速",
+        "分裂膛室",
+        "弹匣增幅 Prime",
+        "白霜弹头",
+        "致命火力",
+        "膛线",
+        "地狱火",
+        "步枪元素师"
+      ],
+      "arcane": null
+    },
+    "Tazicor": {
+      "sourceBuild": "同伴/机械/泰瑟步枪/毒气电.md",
+      "title": "毒气电",
+      "buildStyle": "毒气电",
+      "isDoT": true,
+      "dotElement": "gas",
+      "mods": [
+        "灵敏扳机",
+        "铝热焊弹",
+        "弹匣增幅 Prime",
+        "私法 军备",
+        "致命火力",
+        "分裂膛室",
+        "暴风使者",
+        "卑劣加速"
+      ],
+      "arcane": null
+    },
+    "Praedos": {
+      "sourceBuild": "灵化/近战/双雄/侵染.md",
+      "title": "纯电侵染",
+      "buildStyle": "纯电侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "压迫点 Prime",
+        "镀层 斩铁",
+        "急进猛突",
+        "创口溃烂",
+        "剑风 Prime",
+        "簧压刀刃",
+        "电击触点",
+        "镀层 元素师"
+      ],
+      "arcane": "近战·侵染"
+    },
+    "Thalys": {
+      "sourceBuild": "灵化/近战/大力士/侵染.md",
+      "title": "纯电侵染",
+      "buildStyle": "纯电侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "压迫点 Prime",
+        "镀层 斩铁",
+        "急进猛突",
+        "创口溃烂",
+        "剑风 Prime",
+        "簧压刀刃",
+        "电击触点",
+        "镀层 元素师"
+      ],
+      "arcane": "近战·侵染"
+    },
+    "Dual Ichor": {
+      "sourceBuild": "灵化/近战/恶脓双斧/日常.md",
+      "title": "日常病毒电侵染",
+      "buildStyle": "病毒电侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "镀层 元素师",
+        "蚀骨寒霜",
+        "压迫点 Prime",
+        "镀层 斩铁",
+        "创口溃烂",
+        "剧毒灾害",
+        "电击触点",
+        "急进猛突"
+      ],
+      "arcane": "近战·侵染"
+    },
+    "Magistar": {
+      "sourceBuild": "灵化/近战/执法者/后期.md",
+      "title": "后期震地",
+      "buildStyle": "震地",
+      "isDoT": false,
+      "dotElement": "",
+      "isHeavyAttack": true,
+      "isSlam": true,
+      "mods": [
+        "邪恶蓄力",
+        "急进猛突",
+        "角斗士 威猛",
+        "震波",
+        "压迫点 Prime",
+        "镀层 斩铁",
+        "镀层 增幅线圈",
+        "热病打击 Prime"
+      ],
+      "arcane": "近战·暴露"
+    },
+    "Sancti Magistar": {
+      "sourceBuild": "灵化/近战/执法者/后期.md",
+      "title": "后期震地",
+      "buildStyle": "震地",
+      "isDoT": false,
+      "dotElement": "",
+      "isHeavyAttack": true,
+      "isSlam": true,
+      "mods": [
+        "邪恶蓄力",
+        "急进猛突",
+        "角斗士 威猛",
+        "震波",
+        "压迫点 Prime",
+        "镀层 斩铁",
+        "镀层 增幅线圈",
+        "热病打击 Prime"
+      ],
+      "arcane": "近战·暴露"
+    },
+    "Destreza Prime": {
+      "sourceBuild": "灵化/近战/技巧之剑/日常.md",
+      "title": "日常侵染",
+      "buildStyle": "纯电侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "压迫点 Prime",
+        "镀层 斩铁",
+        "急进猛突",
+        "创口溃烂",
+        "剑风 Prime",
+        "簧压刀刃",
+        "电击触点",
+        "镀层 元素师"
+      ],
+      "arcane": "近战·侵染"
+    },
+    "Destreza": {
+      "sourceBuild": "灵化/近战/技巧之剑/日常.md",
+      "title": "日常侵染",
+      "buildStyle": "纯电侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "压迫点 Prime",
+        "镀层 斩铁",
+        "急进猛突",
+        "创口溃烂",
+        "剑风 Prime",
+        "簧压刀刃",
+        "电击触点",
+        "镀层 元素师"
+      ],
+      "arcane": "近战·侵染"
+    },
+    "Nami Solo": {
+      "sourceBuild": "灵化/近战/海波单剑/日常.md",
+      "title": "日常侵染",
+      "buildStyle": "纯电侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "创口溃烂",
+        "狂暴 Prime",
+        "镀层 斩铁",
+        "镀层 元素师",
+        "压迫点 Prime",
+        "剑风 Prime",
+        "电击触点",
+        "急进猛突"
+      ],
+      "arcane": "近战·侵染"
+    },
+    "Bo Prime": {
+      "sourceBuild": "灵化/近战/玻之武杖/电男.md",
+      "title": "日常电男侵染",
+      "buildStyle": "电男侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "镀层 元素师",
+        "压迫点 Prime",
+        "创口溃烂",
+        "剑风 Prime",
+        "簧压刀刃",
+        "狂暴 Prime",
+        "镀层 增幅线圈",
+        "镀层 斩铁"
+      ],
+      "arcane": "近战·侵染"
+    },
+    "Bo": {
+      "sourceBuild": "灵化/近战/玻之武杖/电男.md",
+      "title": "日常电男侵染",
+      "buildStyle": "电男侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "镀层 元素师",
+        "压迫点 Prime",
+        "创口溃烂",
+        "剑风 Prime",
+        "簧压刀刃",
+        "狂暴 Prime",
+        "镀层 增幅线圈",
+        "镀层 斩铁"
+      ],
+      "arcane": "近战·侵染"
+    },
+    "MK1-Bo": {
+      "sourceBuild": "灵化/近战/玻之武杖/电男.md",
+      "title": "日常电男侵染",
+      "buildStyle": "电男侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "镀层 元素师",
+        "压迫点 Prime",
+        "创口溃烂",
+        "剑风 Prime",
+        "簧压刀刃",
+        "狂暴 Prime",
+        "镀层 增幅线圈",
+        "镀层 斩铁"
+      ],
+      "arcane": "近战·侵染"
+    },
+    "Okina Prime": {
+      "sourceBuild": "灵化/近战/翁/日常.md",
+      "title": "日常侵染",
+      "buildStyle": "纯电侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "镀层 斩铁",
+        "剑风 Prime",
+        "狂暴 Prime",
+        "镀层 元素师",
+        "异况超量",
+        "急进猛突",
+        "创口溃烂",
+        "电击触点"
+      ],
+      "arcane": "近战·侵染"
+    },
+    "Okina": {
+      "sourceBuild": "灵化/近战/翁/日常.md",
+      "title": "日常侵染",
+      "buildStyle": "纯电侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "镀层 斩铁",
+        "剑风 Prime",
+        "狂暴 Prime",
+        "镀层 元素师",
+        "异况超量",
+        "急进猛突",
+        "创口溃烂",
+        "电击触点"
+      ],
+      "arcane": "近战·侵染"
+    },
+    "Innodem": {
+      "sourceBuild": "灵化/近战/清刚.md",
+      "title": "日常侵染",
+      "buildStyle": "纯电侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "镀层 斩铁",
+        "剑风 Prime",
+        "狂暴 Prime",
+        "镀层 元素师",
+        "异况超量",
+        "急进猛突",
+        "创口溃烂",
+        "电击触点"
+      ],
+      "arcane": "近战·侵染"
+    },
+    "Plague Kripath": {
+      "sourceBuild": "近战/克里帕丝/侵染.md",
+      "title": "长柄侵染",
+      "buildStyle": "纯电侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "镀层 元素师",
+        "簧压刀刃",
+        "压迫点 Prime",
+        "剑风 Prime",
+        "电击触点",
+        "诡文枭主之鄙",
+        "创口溃烂",
+        "镀层 斩铁"
+      ],
+      "arcane": "近战·侵染"
+    },
+    "Guandao Prime": {
+      "sourceBuild": "近战/关刀/侵染.md",
+      "title": "长柄侵染",
+      "buildStyle": "纯电侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "镀层 元素师",
+        "簧压刀刃",
+        "压迫点 Prime",
+        "剑风 Prime",
+        "电击触点",
+        "诡文枭主之鄙",
+        "创口溃烂",
+        "镀层 斩铁"
+      ],
+      "arcane": "近战·侵染"
+    },
+    "Guandao": {
+      "sourceBuild": "近战/关刀/侵染.md",
+      "title": "长柄侵染",
+      "buildStyle": "纯电侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "镀层 元素师",
+        "簧压刀刃",
+        "压迫点 Prime",
+        "剑风 Prime",
+        "电击触点",
+        "诡文枭主之鄙",
+        "创口溃烂",
+        "镀层 斩铁"
+      ],
+      "arcane": "近战·侵染"
+    },
+    "Amanata": {
+      "sourceBuild": "近战/天薙刀/侵染.md",
+      "title": "长柄侵染",
+      "buildStyle": "纯电侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "镀层 元素师",
+        "簧压刀刃",
+        "压迫点 Prime",
+        "剑风 Prime",
+        "电击触点",
+        "诡文枭主之鄙",
+        "创口溃烂",
+        "镀层 斩铁"
+      ],
+      "arcane": "近战·侵染"
+    },
+    "Orthos Prime": {
+      "sourceBuild": "近战/欧特鲁斯/侵染.md",
+      "title": "长柄侵染",
+      "buildStyle": "纯电侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "镀层 元素师",
+        "簧压刀刃",
+        "压迫点 Prime",
+        "剑风 Prime",
+        "电击触点",
+        "诡文枭主之鄙",
+        "创口溃烂",
+        "镀层 斩铁"
+      ],
+      "arcane": "近战·侵染"
+    },
+    "Orthos": {
+      "sourceBuild": "近战/欧特鲁斯/侵染.md",
+      "title": "长柄侵染",
+      "buildStyle": "纯电侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "镀层 元素师",
+        "簧压刀刃",
+        "压迫点 Prime",
+        "剑风 Prime",
+        "电击触点",
+        "诡文枭主之鄙",
+        "创口溃烂",
+        "镀层 斩铁"
+      ],
+      "arcane": "近战·侵染"
+    },
+    "Kronen Prime": {
+      "sourceBuild": "近战/皇家拐刃/侵染.md",
+      "title": "纯电侵染",
+      "buildStyle": "纯电侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "压迫点 Prime",
+        "镀层 斩铁",
+        "急进猛突",
+        "创口溃烂",
+        "剑风 Prime",
+        "簧压刀刃",
+        "电击触点",
+        "镀层 元素师"
+      ],
+      "arcane": "近战·侵染"
+    },
+    "Kronen": {
+      "sourceBuild": "近战/皇家拐刃/侵染.md",
+      "title": "纯电侵染",
+      "buildStyle": "纯电侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "mods": [
+        "压迫点 Prime",
+        "镀层 斩铁",
+        "急进猛突",
+        "创口溃烂",
+        "剑风 Prime",
+        "簧压刀刃",
+        "电击触点",
+        "镀层 元素师"
+      ],
+      "arcane": "近战·侵染"
+    },
+    "Glaive Prime": {
+      "sourceBuild": "近战/战刃/纯切.md",
+      "title": "纯切重击",
+      "buildStyle": "纯切",
+      "isDoT": true,
+      "dotElement": "slash",
+      "isHeavyAttack": true,
+      "mods": [
+        "镀层 斩铁",
+        "角斗士 威猛",
+        "镀层 元素师",
+        "镀层 增幅线圈",
+        "邪恶蓄力",
+        "并合 肢解",
+        "易爆速返",
+        "压迫点 Prime"
+      ],
+      "arcane": "近战·刃影"
+    },
+    "Glaive": {
+      "sourceBuild": "近战/战刃/纯切.md",
+      "title": "纯切重击",
+      "buildStyle": "纯切",
+      "isDoT": true,
+      "dotElement": "slash",
+      "isHeavyAttack": true,
+      "mods": [
+        "镀层 斩铁",
+        "角斗士 威猛",
+        "镀层 元素师",
+        "镀层 增幅线圈",
+        "邪恶蓄力",
+        "并合 肢解",
+        "易爆速返",
+        "压迫点 Prime"
+      ],
+      "arcane": "近战·刃影"
+    },
+    "Xoris": {
+      "sourceBuild": "近战/驱魔之刃/后期.md",
+      "title": "后期重击侵染",
+      "buildStyle": "重击侵染",
+      "isDoT": true,
+      "dotElement": "electric",
+      "isHeavyAttack": true,
+      "mods": [
+        "易爆速返",
+        "并合 肢解",
+        "镀层 元素师",
+        "镀层 斩铁",
+        "热病打击 Prime",
+        "压迫点 Prime",
+        "邪恶蓄力",
+        "镀层 增幅线圈"
+      ],
+      "arcane": "近战·侵染"
+    },
+    "Balla": {
+      "sourceBuild": "近战/宝拉.md",
+      "title": "触染",
+      "buildStyle": "触染",
+      "isDoT": false,
+      "dotElement": "",
+      "mods": [
+        "熔岩冲击",
+        "热病打击 Prime",
+        "压迫点 Prime",
+        "牺牲 斩铁",
+        "聚焦氩气",
+        "北风",
+        "狂暴 Prime",
+        "励磁加速"
+      ],
+      "arcane": "近战·刃影"
+    },
+    "Kuva Ayanga": {
+      "sourceBuild": "空战/怒雷/日常.md",
+      "title": "日常手持",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "自动扳机",
+        "双重弹头 Prime",
+        "极地弹仓 Prime",
+        "恶毒弹匣 Prime",
+        "中空子弹",
+        "燃烧弹头 Prime",
+        "红晶枪管 Prime",
+        "弹链 Prime"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Larkspur Prime": {
+      "sourceBuild": "空战/翠雀/日常.md",
+      "title": "日常手持",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "弹链 Prime",
+        "低温外壳",
+        "覆壳弹药",
+        "红晶枪管 Prime",
+        "双重弹头 Prime",
+        "毒染套管",
+        "中空子弹",
+        "燃烧弹头 Prime"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Larkspur": {
+      "sourceBuild": "空战/翠雀/日常.md",
+      "title": "日常手持",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "弹链 Prime",
+        "低温外壳",
+        "覆壳弹药",
+        "红晶枪管 Prime",
+        "双重弹头 Prime",
+        "毒染套管",
+        "中空子弹",
+        "燃烧弹头 Prime"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Kuva Grattler": {
+      "sourceBuild": "空战/葛拉特勒/日常.md",
+      "title": "日常手持",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "弹链 Prime",
+        "恶毒弹匣 Prime",
+        "自动扳机",
+        "极地弹仓 Prime",
+        "红晶枪管 Prime",
+        "双重弹头 Prime",
+        "中空子弹",
+        "燃烧弹头 Prime"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Grattler": {
+      "sourceBuild": "空战/葛拉特勒/日常.md",
+      "title": "日常手持",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "弹链 Prime",
+        "恶毒弹匣 Prime",
+        "自动扳机",
+        "极地弹仓 Prime",
+        "红晶枪管 Prime",
+        "双重弹头 Prime",
+        "中空子弹",
+        "燃烧弹头 Prime"
+      ],
+      "arcane": "主要·无情"
+    },
+    "Arbucep": {
+      "sourceBuild": "空战/蕈菇/日常.md",
+      "title": "日常手持",
+      "buildStyle": "病毒火",
+      "isDoT": true,
+      "dotElement": "heat",
+      "mods": [
+        "自动扳机",
+        "弹链 Prime",
+        "致命效率 Prime",
+        "低温外壳",
+        "毒染套管",
+        "中空子弹",
+        "双重弹头 Prime",
+        "燃烧弹头 Prime"
+      ],
+      "arcane": "主要·无情"
+    }
+  }
+}

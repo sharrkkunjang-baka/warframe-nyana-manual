@@ -279,8 +279,7 @@
 
 ## status_damage
 显示：异况伤害
-别称：异况伤害、异常状态伤害、异况、状态伤害、dot伤害、status damage
-别称：异况伤害、异常状态伤害、异况、状态伤害、dot伤害、status damage
+别称：异况伤害、异常状态伤害、异常伤害、异况、异常、异、状态伤害、dot伤害、持续伤害、status damage
 参考英文名：Status Damage
 参考gameRef：WeaponStatusDamageMod
 
@@ -300,7 +299,6 @@
 
 ## weak_point_damage
 显示：弱点
-别称：弱点、弱点伤害、爆头伤害、爆头倍率、爆头、weakpoint damage
-别称：弱点、弱点伤害、爆头伤害、爆头倍率、爆头、weakpoint damage
+别称：弱点伤害、弱点倍率、弱伤、弱点、弱、爆头伤害、爆头倍率、爆头、weakpoint damage
 参考英文名：Weakpoint Damage
 参考gameRef：WeaponWeakpointDamageMod
