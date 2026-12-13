@@ -11,7 +11,7 @@
 
 ## ammo_maximum
 显示：备弹
-别称：最大弹药值、弹药最大
+别称：最大弹药值、弹药最大、弹药、最大
 参考英文名：Ammo Maximum
 参考gameRef：WeaponAmmoMaxMod
 

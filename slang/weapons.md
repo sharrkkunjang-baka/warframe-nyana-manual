@@ -403,3 +403,9 @@
 ## Kompressa Prime
 别名：卡帕 Prime、卡帕Prime、卡帕p、卡帕P
 模式：追加
+
+## Corecracker
+规范名：Corecracker
+别名：破核、破格
+实体ID：knowledge.acquisition.weapon.corecracker
+模式：追加

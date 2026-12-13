@@ -92,3 +92,38 @@
 国服名：自激奇点
 别名：自激奇点
 模式：追加
+
+## Caustic Induction
+国服名：腐蚀感应
+别名：Caustic Trigger、腐蚀扳机
+模式：追加
+
+## Caustic Ruinate
+国服名：腐蚀毁灭
+别名：Caustic Ravage、腐蚀破灭
+模式：追加
+
+## Caustic Fortuity
+国服名：腐蚀巧合
+别名：Caustic Scope、腐蚀瞄具
+模式：追加
+
+## Caustic Span
+国服名：腐蚀跨度
+别名：Caustic Reach、腐蚀剑风
+模式：追加
+
+## Caustic Bloodlust
+国服名：腐蚀嗜血
+别名：Caustic Furor、腐蚀狂怒
+模式：追加
+
+## Caustic Severity
+国服名：腐蚀威厉
+别名：Caustic Edge、腐蚀刃缘
+模式：追加
+
+## Caustic Barillet
+国服名：腐蚀弹链
+别名：Caustic Ammo Chain
+模式：追加
