@@ -127,3 +127,7 @@
 国服名：腐蚀弹链
 别名：Caustic Ammo Chain
 模式：追加
+
+## Amalgam Shotgun Barrage
+别名：并合霰弹枪弹幕、并合 霰弹枪弹幕
+模式：追加

@@ -409,3 +409,9 @@
 别名：破核、破格
 实体ID：knowledge.acquisition.weapon.corecracker
 模式：追加
+
+## Opticor Vandal
+规范名：Opticor Vandal
+别名：奥提克光子枪破坏者、奥提克光子枪·破坏者、奥提克破坏者、奥堤克破坏者
+实体ID：knowledge.acquisition.weapon.opticor-vandal-303084c9
+模式：追加
