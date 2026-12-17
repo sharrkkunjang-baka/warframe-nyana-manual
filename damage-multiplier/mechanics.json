@@ -145,7 +145,7 @@
           "statusChance": 3,
           "ammoEfficiencyOther": 0.6
         },
-        "note": "满层（10层）+300% 触发几率、+60% 弹药效率（非充沛军需乘区）"
+        "note": "满层（10层）+300% 触发几率、+60% 弹药效率（所有弹药效率来源合并受 75% 硬上限限制）"
       },
       {
         "id": "secondary_merciless",
@@ -280,8 +280,12 @@
       {
         "id": "arcane_pistoleer",
         "canonical": "Arcane Pistoleer",
-        "displayName": "赋能·枪手",
+        "displayName": "赋能·枪炮",
         "aliases": [
+          "赋能·枪炮",
+          "赋能枪炮",
+          "枪炮",
+          "赋能·枪手",
           "赋能枪手",
           "枪手",
           "手枪手",
@@ -290,9 +294,9 @@
         ],
         "slot": "warframe",
         "effects": {
-          "ammoEfficiencyOther": 1.02
+          "noAmmoConsumption": true
         },
-        "note": "战甲赋能：副手爆头击杀触发 +102% 副手弹药效率（≥100% 等效免耗弹/免换弹，持续 DPS 直接拉齐爆发 DPS，射速获得全额收益）"
+        "note": "战甲赋能：副手弱点击杀有 60% 几率在 12 秒内直接不消耗弹药（对所有枪械起效；属于直接免耗弹机制，不受 75% 弹药效率上限限制，持续 DPS 直接拉齐爆发 DPS）"
       },
       {
         "id": "melee_exposure",
@@ -1229,7 +1233,7 @@
       "slot": "gun",
       "scalesWithStrength": false,
       "defaultValue": 0.75,
-      "note": "充沛军需（Helminth）：独立 A 乘区 +75% 弹药效率（等效弹匣 ×4），与主要·准星/紫卡弹药效率（B 乘区）独立乘算，大幅压低换弹占比并显著抬升射速持续 DPS 收益。"
+      "note": "充沛军需（Helminth）：+75% 弹药效率（等效弹匣 ×4），已顶满 75% 全局弹药效率硬上限；与主要·准星/主要·压缩/紫卡弹药效率等合并后仍无法突破 75% 上限。"
     }
   ],
   "modCatalog": [
