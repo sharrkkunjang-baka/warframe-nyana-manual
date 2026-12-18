@@ -345,3 +345,7 @@
 ## Vespidae Lashalus
 别名：拉沙利胡蜂
 模式：追加
+
+## Cryotic
+别名：永冻矿
+模式：追加

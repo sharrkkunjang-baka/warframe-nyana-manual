@@ -419,6 +419,20 @@
         "旧版"
       ],
       "parents": []
+    },
+    {
+      "id": "tau",
+      "label": "Tau星系",
+      "aliases": [
+        "tau",
+        "tau星系",
+        "tau赋能",
+        "熔城",
+        "熔城赋能",
+        "佩里塔",
+        "佩里塔赋能"
+      ],
+      "parents": []
     }
   ],
   "entries": [
@@ -6129,6 +6143,331 @@
         {
           "url": "https://www.warframe.com/en/patch-notes/pc/40-0-0",
           "scope": "Archgun primary/secondary slots; Nightcap sources"
+        }
+      ]
+    },
+    {
+      "canonical": "Shotgun Chipflip",
+      "displayName": "霰弹·逆转",
+      "officialUniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ShotgunCrossBuff",
+      "marketSlug": "shotgun_chipflip",
+      "equipmentClass": "Shotgun",
+      "slotLabel": "霰弹枪",
+      "categories": [
+        "primary",
+        "rank5",
+        "tau"
+      ],
+      "maxRank": 5,
+      "tradable": true,
+      "sources": [
+        "Tau System (Update 45)"
+      ],
+      "note": "",
+      "evidence": [
+        {
+          "source": "wfm-lkg+update-45",
+          "verifiedAt": "2026-12-18T02:15:32.316Z"
+        }
+      ]
+    },
+    {
+      "canonical": "Primary Darkshot",
+      "displayName": "主要·影击",
+      "officialUniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/DamageOGWhileInvisIncreaseCrit",
+      "marketSlug": "primary_darkshot",
+      "equipmentClass": "Primary",
+      "slotLabel": "主要",
+      "categories": [
+        "primary",
+        "rank5",
+        "tau"
+      ],
+      "maxRank": 5,
+      "tradable": true,
+      "sources": [
+        "Tau System (Update 45)"
+      ],
+      "note": "",
+      "evidence": [
+        {
+          "source": "wfm-lkg+update-45",
+          "verifiedAt": "2026-12-18T02:15:32.317Z"
+        }
+      ]
+    },
+    {
+      "canonical": "Secondary Dauntless",
+      "displayName": "次要·英勇",
+      "officialUniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ConsumeOGtoIncreaseDamage",
+      "marketSlug": "secondary_dauntless",
+      "equipmentClass": "Secondary",
+      "slotLabel": "次要",
+      "categories": [
+        "secondary",
+        "rank5",
+        "tau"
+      ],
+      "maxRank": 5,
+      "tradable": true,
+      "sources": [
+        "Tau System (Update 45)"
+      ],
+      "note": "",
+      "evidence": [
+        {
+          "source": "wfm-lkg+update-45",
+          "verifiedAt": "2026-12-18T02:15:32.317Z"
+        }
+      ]
+    },
+    {
+      "canonical": "Secondary Targe",
+      "displayName": "次要·圆盾",
+      "officialUniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ShieldBreakWeakpointKills",
+      "marketSlug": "secondary_targe",
+      "equipmentClass": "Secondary",
+      "slotLabel": "次要",
+      "categories": [
+        "secondary",
+        "rank5",
+        "tau"
+      ],
+      "maxRank": 5,
+      "tradable": true,
+      "sources": [
+        "Tau System (Update 45)"
+      ],
+      "note": "",
+      "evidence": [
+        {
+          "source": "wfm-lkg+update-45",
+          "verifiedAt": "2026-12-18T02:15:32.317Z"
+        }
+      ]
+    },
+    {
+      "canonical": "Melee Scourge",
+      "displayName": "近战·灾祸",
+      "officialUniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/RandomProcsOnCombo",
+      "marketSlug": "melee_scourge",
+      "equipmentClass": "Melee",
+      "slotLabel": "近战",
+      "categories": [
+        "melee",
+        "rank5",
+        "tau"
+      ],
+      "maxRank": 5,
+      "tradable": true,
+      "sources": [
+        "Tau System (Update 45)"
+      ],
+      "note": "",
+      "evidence": [
+        {
+          "source": "wfm-lkg+update-45",
+          "verifiedAt": "2026-12-18T02:15:32.317Z"
+        }
+      ]
+    },
+    {
+      "canonical": "Magus Phase",
+      "displayName": "魔导·相位",
+      "officialUniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/VoidSlingDamageImpact",
+      "marketSlug": "magus_phase",
+      "equipmentClass": "Operator",
+      "slotLabel": "指挥官",
+      "categories": [
+        "operator",
+        "rank5",
+        "tau"
+      ],
+      "maxRank": 5,
+      "tradable": true,
+      "sources": [
+        "Tau System (Update 45)"
+      ],
+      "note": "",
+      "evidence": [
+        {
+          "source": "wfm-lkg+update-45",
+          "verifiedAt": "2026-12-18T02:15:32.317Z"
+        }
+      ]
+    },
+    {
+      "canonical": "Arcane Transposition",
+      "displayName": "赋能·转化",
+      "officialUniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ConvertHealthIntoEnergy",
+      "marketSlug": "arcane_transposition",
+      "equipmentClass": "Warframe",
+      "slotLabel": "战甲",
+      "categories": [
+        "rank5",
+        "tau",
+        "warframe"
+      ],
+      "maxRank": 5,
+      "tradable": true,
+      "sources": [
+        "Tau System (Update 45)"
+      ],
+      "note": "",
+      "evidence": [
+        {
+          "source": "wfm-lkg+update-45",
+          "verifiedAt": "2026-12-18T02:15:32.317Z"
+        }
+      ]
+    },
+    {
+      "canonical": "Arcane Excision",
+      "displayName": "赋能·切除",
+      "officialUniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash",
+      "marketSlug": "arcane_excision",
+      "equipmentClass": "Warframe",
+      "slotLabel": "战甲",
+      "categories": [
+        "rank5",
+        "tau",
+        "warframe"
+      ],
+      "maxRank": 5,
+      "tradable": true,
+      "sources": [
+        "Tau System (Update 45)"
+      ],
+      "note": "",
+      "evidence": [
+        {
+          "source": "wfm-lkg+update-45",
+          "verifiedAt": "2026-12-18T02:15:32.317Z"
+        }
+      ]
+    },
+    {
+      "canonical": "Arcane Glacier",
+      "displayName": "赋能·冰川",
+      "officialUniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage",
+      "marketSlug": "arcane_glacier",
+      "equipmentClass": "Warframe",
+      "slotLabel": "战甲",
+      "categories": [
+        "rank5",
+        "tau",
+        "warframe"
+      ],
+      "maxRank": 5,
+      "tradable": true,
+      "sources": [
+        "Tau System (Update 45)"
+      ],
+      "note": "",
+      "evidence": [
+        {
+          "source": "wfm-lkg+update-45",
+          "verifiedAt": "2026-12-18T02:15:32.317Z"
+        }
+      ]
+    },
+    {
+      "canonical": "Arcane Rapport",
+      "displayName": "赋能·亲善",
+      "officialUniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast",
+      "marketSlug": "arcane_rapport",
+      "equipmentClass": "Warframe",
+      "slotLabel": "战甲",
+      "categories": [
+        "rank5",
+        "tau",
+        "warframe"
+      ],
+      "maxRank": 5,
+      "tradable": true,
+      "sources": [
+        "Tau System (Update 45)"
+      ],
+      "note": "",
+      "evidence": [
+        {
+          "source": "wfm-lkg+update-45",
+          "verifiedAt": "2026-12-18T02:15:32.317Z"
+        }
+      ]
+    },
+    {
+      "canonical": "Arcane Barricade",
+      "displayName": "赋能·屏障",
+      "officialUniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/DamageReductionWhileExalted",
+      "marketSlug": "arcane_barricade",
+      "equipmentClass": "Warframe",
+      "slotLabel": "战甲",
+      "categories": [
+        "rank5",
+        "tau",
+        "warframe"
+      ],
+      "maxRank": 5,
+      "tradable": true,
+      "sources": [
+        "Tau System (Update 45)"
+      ],
+      "note": "",
+      "evidence": [
+        {
+          "source": "wfm-lkg+update-45",
+          "verifiedAt": "2026-12-18T02:15:32.317Z"
+        }
+      ]
+    },
+    {
+      "canonical": "Arcane Investment",
+      "displayName": "赋能·积蓄",
+      "officialUniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/EnergyPickupIncreaseMaxEnergy",
+      "marketSlug": "arcane_investment",
+      "equipmentClass": "Warframe",
+      "slotLabel": "战甲",
+      "categories": [
+        "rank5",
+        "tau",
+        "warframe"
+      ],
+      "maxRank": 5,
+      "tradable": true,
+      "sources": [
+        "Tau System (Update 45)"
+      ],
+      "note": "",
+      "evidence": [
+        {
+          "source": "wfm-lkg+update-45",
+          "verifiedAt": "2026-12-18T02:15:32.317Z"
+        }
+      ]
+    },
+    {
+      "canonical": "Arcane Thermodynamic",
+      "displayName": "赋能·热学",
+      "officialUniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PickupOrbDmgBuff",
+      "marketSlug": "arcane_thermodynamic",
+      "equipmentClass": "Warframe",
+      "slotLabel": "战甲",
+      "categories": [
+        "rank5",
+        "tau",
+        "warframe"
+      ],
+      "maxRank": 5,
+      "tradable": true,
+      "sources": [
+        "Tau System (Update 45)"
+      ],
+      "note": "",
+      "evidence": [
+        {
+          "source": "wfm-lkg+update-45",
+          "verifiedAt": "2026-12-18T02:15:32.317Z"
         }
       ]
     }
