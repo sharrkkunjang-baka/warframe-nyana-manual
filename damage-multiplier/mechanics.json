@@ -2592,6 +2592,44 @@
       }
     },
     {
+      "canonical": "Primary Acuity",
+      "displayName": "主要·敏锐",
+      "aliases": [
+        "主要敏锐",
+        "主手敏锐",
+        "步枪敏锐",
+        "敏锐",
+        "敏锐流",
+        "primary acuity"
+      ],
+      "slot": "primary",
+      "effects": {
+        "weakpointDamage": 3.5,
+        "weakpointCritChance": 3.5,
+        "locksMultishot": true
+      },
+      "note": "满级 +350% 弱点伤害、+350% 弱点暴击几率，但【彻底锁死多重射击（Multishot 无法被任何 Mod 或紫卡提升）】！只要用户的紫卡带有「多重射击」，走敏锐流等于直接废掉紫卡核心正面词条——严禁无脑推敏锐流派，必须优先按常规多重流派配卡，或用 wf.js compare 实际带入该紫卡对比「多重流 vs 敏锐流」收益后再下结论！"
+    },
+    {
+      "canonical": "Pistol Acuity",
+      "displayName": "手枪·敏锐",
+      "aliases": [
+        "手枪敏锐",
+        "副手敏锐",
+        "次要敏锐",
+        "敏锐",
+        "敏锐流",
+        "pistol acuity"
+      ],
+      "slot": "secondary",
+      "effects": {
+        "weakpointDamage": 3.5,
+        "weakpointCritChance": 3.5,
+        "locksMultishot": true
+      },
+      "note": "满级 +350% 弱点伤害、+350% 弱点暴击几率，但【彻底锁死多重射击（Multishot 无法被任何 Mod 或紫卡提升）】！只要用户的紫卡带有「多重射击」，走敏锐流等于直接废掉紫卡核心正面词条——严禁无脑推敏锐流派，必须优先按常规多重流派配卡，或用 wf.js compare 实际带入该紫卡对比「多重流 vs 敏锐流」收益后再下结论！"
+    },
+    {
       "canonical": "Primed Smite Grineer",
       "displayName": "毁灭 Grineer Prime",
       "aliases": [
