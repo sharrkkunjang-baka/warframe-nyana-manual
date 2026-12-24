@@ -131,3 +131,7 @@
 ## Amalgam Shotgun Barrage
 别名：并合霰弹枪弹幕、并合 霰弹枪弹幕
 模式：追加
+
+## Pistol Pestilence
+别名：异变手枪
+模式：追加
